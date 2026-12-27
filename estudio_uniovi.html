@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oposición Administrativos (C1) — Universidad de Oviedo (2026)</title>
+<style>
+  :root {
+    --primary: #0b4d3e;
+    --primary-dark: #073329;
+    --primary-light: #e6f2ee;
+    --accent: #c59b27;
+    --accent-light: #fcf6e6;
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --text: #1f2933;
+    --text-muted: #52606d;
+    --border: #d9e2ec;
+    --success: #1b7f4b;
+    --success-bg: #e7f6ee;
+    --danger: #b42318;
+    --danger-bg: #fdecec;
+    --info: #1d4ed8;
+    --info-bg: #eff6ff;
+    --shadow: 0 2px 8px rgba(11, 77, 62, 0.08);
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 1.25rem 1rem 1rem;
+    border-bottom: 4px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    font-size: 0.82rem;
+    opacity: 0.9;
+    margin-top: 0.15rem;
+  }
+  .search-box {
+    flex: 1 1 260px;
+    max-width: 380px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 0.55rem 0.9rem 0.55rem 2.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-box input:focus {
+    box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.5);
+  }
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  /* Tabs */
+  nav.tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 78px;
+    z-index: 90;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.85rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--primary); background: var(--primary-light); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1200px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 1rem;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Layout */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .badge-accent { background: var(--accent-light); color: #8a690d; }
+  .badge-danger { background: var(--danger-bg); color: var(--danger); }
+  .badge-success { background: var(--success-bg); color: var(--success); }
+
+  /* Block Filter Pills */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .pill-btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Accordion / Topic cards */
+  .topic-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    background: #fff;
+  }
+  .topic-item.studied { border-left: 4px solid var(--success); }
+  .topic-header {
+    padding: 0.85rem 1rem;
+    background: #f9fbfa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-header:hover { background: var(--primary-light); }
+  .topic-title-wrap { display: flex; align-items: center; gap: 0.6rem; flex: 1; }
+  .topic-num {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .topic-name { font-weight: 600; font-size: 0.95rem; }
+  .topic-body {
+    display: none;
+    padding: 1rem 1.15rem;
+    border-top: 1px solid var(--border);
+  }
+  .topic-item.open .topic-body { display: block; }
+  .topic-body h4 {
+    font-size: 0.95rem;
+    color: var(--primary);
+    margin: 0.85rem 0 0.4rem;
+  }
+  .topic-body h4:first-child { margin-top: 0; }
+  .topic-body p, .topic-body li { font-size: 0.92rem; margin-bottom: 0.4rem; }
+  .topic-body ul { padding-left: 1.25rem; }
+
+  .callout {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    margin: 0.85rem 0;
+    font-size: 0.9rem;
+  }
+  .callout-warn {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+  }
+  .callout-key {
+    background: var(--info-bg);
+    border-left: 4px solid var(--info);
+  }
+  .callout strong.label { display: block; margin-bottom: 0.25rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  mark.hl {
+    background: #fef08a;
+    padding: 0.05rem 0.2rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { filter: brightness(0.95); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+
+  /* Concept Map */
+  .mindmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.85rem;
+    margin: 0.85rem 0 1.25rem;
+  }
+  .mm-node {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.8rem;
+    background: #fbfdfc;
+  }
+  .mm-node h5 { color: var(--primary); font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .mm-node ul { padding-left: 1.1rem; font-size: 0.85rem; }
+
+  /* Audio Controls */
+  .audio-box {
+    background: var(--primary-light);
+    border: 1px solid #b8dcd0;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.75rem;
+  }
+  .audio-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem; align-items: center; }
+  .audio-script { font-size: 0.9rem; color: var(--text); white-space: pre-line; background: #fff; padding: 0.85rem; border-radius: 6px; border: 1px solid var(--border); }
+
+  /* Quiz */
+  .quiz-config {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    align-items: end;
+  }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem; }
+  .form-group select, .form-group input {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    background: #fff;
+  }
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #fff;
+  }
+  .q-text { font-weight: 600; margin-bottom: 0.7rem; font-size: 0.96rem; }
+  .q-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 0.45rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .q-option:hover { background: #f5f9f7; }
+  .q-option.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); font-weight: 600; }
+  .q-option.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); font-weight: 600; }
+  .q-explanation {
+    margin-top: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--info-bg);
+    border-left: 3px solid var(--info);
+    border-radius: 4px;
+    font-size: 0.88rem;
+  }
+  .supuesto-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--accent);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+  }
+
+  /* Progress Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .progress-bar-bg {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.4rem 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+
+  .topic-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: inherit;
+    padding: 0;
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.5rem 0; }
+  th, td { border: 1px solid var(--border); padding: 0.55rem 0.7rem; text-align: left; }
+  th { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+
+  @media (max-width: 700px) {
+    nav.tabs { top: 0; position: relative; }
+    header { position: relative; }
+    .tab-btn { padding: 0.7rem 0.75rem; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Administrativos (C1) — Universidad de Oviedo</h1>
+      <p>43 plazas · Acceso libre · Res. 15/12/2026 (BOE núm. 320, 26/12/2026, BOE-A-2026-27262)</p>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Buscar tema, ley, artículo o concepto...">
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="temario">📋 Temario oficial (34)</button>
+    <button class="tab-btn" data-tab="teoria">📚 Teoría por bloque</button>
+    <button class="tab-btn" data-tab="mapas">🎧 Mapas y audio-guiones</button>
+    <button class="tab-btn" data-tab="test">📝 Evaluaciones y supuestos</button>
+    <button class="tab-btn" data-tab="progreso">📊 Progreso y repaso</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: TEMARIO OFICIAL -->
+  <section id="tab-temario" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Temario oficial exacto — 34 temas en 4 bloques</span>
+        <span class="badge badge-accent">Sin CE propia · Sin Tít. VI Ley 39/2015 · Sin Tít. V Estatutos · Sin Cap. VII RD 822/2021</span>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.75rem;">
+        Pulsa en cualquier tema para abrir directamente su teoría desarrollada. Marca la casilla de estudio para actualizar tu progreso en <strong>localStorage</strong>.
+      </p>
+      <div id="temarioContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TEORÍA POR BLOQUE -->
+  <section id="tab-teoria" class="tab-panel">
+    <div class="filter-bar" id="teoriaFilterBar">
+      <button class="pill-btn active" data-block="all">Todos los bloques (34)</button>
+      <button class="pill-btn" data-block="1">Bloque I · Dcho. Adm. y Laboral (12)</button>
+      <button class="pill-btn" data-block="2">Bloque II · Gestión Eco-Financiera (9)</button>
+      <button class="pill-btn" data-block="3">Bloque III · Dcho. y Gestión Univ. (11)</button>
+      <button class="pill-btn" data-block="4">Bloque IV · Informática y Ofimática (2)</button>
+    </div>
+    <div id="teoriaContainer"></div>
+  </section>
+
+  <!-- TAB 3: MAPAS CONCEPTUALES Y AUDIO-GUIONES -->
+  <section id="tab-mapas" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Mapas conceptuales y guiones de audio por bloque</span>
+        <span class="badge">API nativa speechSynthesis (sin internet)</span>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted);">
+        Repasa visualmente la estructura de cada bloque y escucha el resumen estilo podcast usando la voz en español de tu navegador.
+      </p>
+      <div id="mapasContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EVALUACIONES TIPO TEST -->
+  <section id="tab-test" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Configurador de evaluaciones tipo test</span>
+        <span class="badge badge-accent">Penalización real: 1/5</span>
+      </div>
+      <div class="table-wrap" style="margin-bottom:1rem;">
+        <table>
+          <thead>
+            <tr><th>Ejercicio</th><th>Acierto</th><th>Fallo (1/5)</th><th>En blanco</th><th>Ámbito</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1.º Ejercicio (Test teórico)</strong></td><td>+0,125 pts</td><td>−0,025 pts</td><td>0 pts</td><td>Bloques I, II, III y IV</td></tr>
+            <tr><td><strong>2.º Ejercicio (Supuestos prácticos)</strong></td><td>+0,3333 pts</td><td>−0,0667 pts</td><td>0 pts</td><td>Bloques I, II y III</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="quiz-config">
+        <div class="form-group">
+          <label for="quizMode">Modalidad</label>
+          <select id="quizMode">
+            <option value="teorico">Test teórico (1.º ejercicio)</option>
+            <option value="supuesto1">Supuesto práctico — Bloque I (Dcho. Adm.)</option>
+            <option value="supuesto2">Supuesto práctico — Bloque II (Eco-Financiera)</option>
+            <option value="supuesto3">Supuesto práctico — Bloque III (Gestión Univ.)</option>
+            <option value="falladas">Repasar preguntas falladas</option>
+          </select>
+        </div>
+        <div class="form-group" id="blockSelectWrap">
+          <label for="quizBlock">Bloque (solo test teórico)</label>
+          <select id="quizBlock">
+            <option value="all">Todos los bloques mezclados</option>
+            <option value="1">Bloque I · Derecho Adm. y Laboral</option>
+            <option value="2">Bloque II · Gestión Eco-Financiera</option>
+            <option value="3">Bloque III · Derecho y Gestión Univ.</option>
+            <option value="4">Bloque IV · Informática y Ofimática</option>
+          </select>
+        </div>
+        <div class="form-group" id="countSelectWrap">
+          <label for="quizCount">Número de preguntas</label>
+          <select id="quizCount">
+            <option value="6">6 preguntas</option>
+            <option value="12">12 preguntas</option>
+            <option value="24" selected>24 preguntas (banco completo)</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="startQuizBtn" style="width:100%; justify-content:center;">▶ Comenzar evaluación</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- TAB 5: PROGRESO Y REPASO -->
+  <section id="tab-progreso" class="tab-panel">
+    <div class="stats-grid" id="statsSummary"></div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Avance por bloque</span>
+        <button class="btn btn-danger btn-sm" id="resetProgressBtn">Reiniciar progreso</button>
+      </div>
+      <div id="blockProgressBars"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Preguntas falladas pendientes de repaso</span>
+        <button class="btn btn-accent btn-sm" id="retryFailedBtn">Repetir falladas ahora</button>
+      </div>
+      <div id="failedListContainer"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const BLOCKS = [
+  { id: 1, code: "Bloque I", title: "Derecho Administrativo y Laboral", count: 12 },
+  { id: 2, code: "Bloque II", title: "Gestión económico-financiera", count: 9 },
+  { id: 3, code: "Bloque III", title: "Derecho y gestión universitaria", count: 11 },
+  { id: 4, code: "Bloque IV", title: "Informática básica y ofimática", count: 2 }
+];
+
+const TOPICS = [
+  {
+    id: "B1-T1", block: 1, num: 1,
+    title: "Fuentes del derecho administrativo: jerarquía, ley, decreto-ley, decreto legislativo, reglamento (concepto, clases y límites), instrumentos normativos de la UE (Reglamento, Directiva y Decisión) y otras fuentes.",
+    content: `
+      <h4>1. Jerarquía normativa y tipos de ley</h4>
+      <p>El principio de jerarquía normativa impone que ninguna norma de rango inferior pueda contradecir a otra de rango superior. En la cúspide se sitúa la Constitución, seguida de los Tratados internacionales publicados en el BOE y el Derecho de la UE (primacía y efecto directo). Debajo figuran las normas con rango de ley y, tras ellas, los reglamentos.</p>
+      <ul>
+        <li><strong>Ley Orgánica:</strong> reservada a materias esenciales (derechos fundamentales y libertades públicas, Estatutos de Autonomía, régimen electoral general y las previstas en la CE). Exige <mark class="hl">mayoría absoluta del Congreso</mark> en votación final sobre el conjunto del proyecto.</li>
+        <li><strong>Ley Ordinaria:</strong> regula el resto de materias no reservadas a orgánica; se aprueba por mayoría simple. Las leyes autonómicas tienen el mismo rango que las estatales, rigiéndose por el principio de competencia.</li>
+        <li><strong>Decreto-ley:</strong> norma provisional con rango de ley dictada por el Gobierno en casos de extraordinaria y urgente necesidad. Debe ser convalidado o derogado por el Congreso en <mark class="hl">30 días</mark>. No puede afectar al ordenamiento de las instituciones básicas del Estado, derechos/deberes/libertades del Título I CE, régimen de las CC. AA. ni Derecho electoral general.</li>
+        <li><strong>Decreto Legislativo:</strong> norma con rango de ley dictada por el Gobierno previa delegación de las Cortes: <em>ley de bases</em> (textos articulados) o <em>ley ordinaria</em> (textos refundidos). No cabe subdelegación ni delegación implícita.</li>
+      </ul>
+      <h4>2. El reglamento: concepto, clases y límites</h4>
+      <p>Norma jurídica escrita dictada por la Administración con rango inferior a la ley y subordinada a ella. Se distingue del acto administrativo en que el reglamento innova el ordenamiento jurídico y tiene vocación de permanencia (no se agota en una sola aplicación).</p>
+      <ul>
+        <li><strong>Clases:</strong> ejecutivos (desarrollan una ley), independientes (materias no reguladas por ley ni reservadas a ella, básicamente organización interna) y de necesidad (situaciones excepcionales). También estatales, autonómicos y locales.</li>
+        <li><strong>Límites:</strong> materiales (reserva de ley, jerarquía normativa, inderogabilidad singular de los reglamentos, irretroactividad de disposiciones sancionadoras no favorables) y formales (competencia, procedimiento de elaboración y publicación oficial).</li>
+      </ul>
+      <h4>3. Instrumentos normativos de la Unión Europea y otras fuentes</h4>
+      <ul>
+        <li><strong>Reglamento UE:</strong> alcance general, obligatorio en todos sus elementos y <mark class="hl">directamente aplicable</mark> en cada Estado miembro.</li>
+        <li><strong>Directiva UE:</strong> obliga al Estado destinatario en cuanto al resultado, dejando libertad de forma y medios (requiere norma nacional de transposición en plazo).</li>
+        <li><strong>Decisión UE:</strong> obligatoria en todos sus elementos; si designa destinatarios, solo obliga a estos.</li>
+        <li><strong>Otras fuentes:</strong> costumbre (solo en defecto de ley aplicable, no contraria a la moral ni al orden público y probada), principios generales del Derecho (informadores del ordenamiento), jurisprudencia (complementa el ordenamiento) y doctrina científica.</li>
+      </ul>`,
+    careful: "Trampa habitual: confundir «inderogabilidad singular de los reglamentos» (una resolución administrativa singular NO puede vulnerar lo establecido en una disposición general, aunque sea del mismo órgano o superior). No confundir tampoco el plazo de convalidación del Decreto-ley (30 días) con el control parlamentario. Las directivas NO son directamente aplicables por regla general, requieren transposición.",
+    highlights: "Ley Orgánica = mayoría absoluta del Congreso. Decreto-ley = urgente necesidad + convalidación en 30 días. Reglamento UE = directamente aplicable; Directiva = obliga en el resultado. Inderogabilidad singular de los reglamentos."
+  },
+  {
+    id: "B1-T2", block: 1, num: 2,
+    title: "Ley 39/2015, del Procedimiento Administrativo Común: Título preliminar y Títulos I, II, III, IV y V (sin Título VI).",
+    content: `
+      <h4>Título Preliminar y Título I (Interesados)</h4>
+      <p>La Ley 39/2015 (LPACAP) se aplica al sector público (Administración General del Estado, CC. AA., Entidades Locales y sector público institucional). <strong>Título I:</strong> define la capacidad de obrar (incluidos menores para el ejercicio y defensa de sus derechos sin asistencia salvo excepción), el concepto de interesado, la representación (válida por cualquier medio fidedigno en derecho; se presume para actos de mero trámite) y los sistemas de identificación y firma electrónica.</p>
+      <h4>Título II (Actividad de las Administraciones)</h4>
+      <p>Derechos de las personas en sus relaciones con las AA. PP. (art. 13). Obligación de relacionarse electrónicamente (art. 14): personas jurídicas, entidades sin personalidad, colegiados obligatorios, representantes y empleados públicos para sus trámites de servicio. Lengua de los procedimientos (art. 15). Registros electrónicos (art. 16) y archivo electrónico único (art. 17). Cómputo de plazos (art. 30): los días se entienden <mark class="hl">hábiles</mark> salvo que se declare lo contrario (excluyendo sábados, domingos y festivos). Obligación de resolver (art. 21): plazo máximo según norma; en defecto de fijación, <strong>3 meses</strong>. Silencio administrativo (arts. 24 y 25): en procedimientos iniciados a solicitud, por regla general es positivo salvo excepciones legales.</p>
+      <h4>Título III (Actos administrativos)</h4>
+      <p>Requisitos (art. 34), motivación obligatoria (art. 35: actos que limiten derechos, resuelvan recursos, se separen del criterio precedente, acuerdos de suspensión, etc.), forma escrita electrónica. Notificación (arts. 40-44): cursar en <mark class="hl">10 días</mark> desde que se dicta el acto; en papel se intenta dos veces en hora distinta en los 3 días siguientes; electrónica se entiende rechazada a los <strong>10 días naturales</strong> desde puesta a disposición. Nulidad de pleno derecho (art. 47) vs. anulabilidad (art. 48) y convalidación (art. 52).</p>
+      <h4>Título IV (Procedimiento administrativo común)</h4>
+      <p>Iniciación (de oficio o a solicitud), subsanación (10 días, ampliable hasta 5 en ciertos casos), ordenación (impulso de oficio, simplificación), instrucción (alegaciones, prueba 10-30 días, informes en 10 días salvo excepción, audiencia 10-15 días), finalización (resolución, desistimiento, renuncia, caducidad, imposibilidad material y terminación convencional) y ejecución forzosa (apremio, ejecución subsidiaria, multa coercitiva, compulsión sobre las personas). Tramitación simplificada (art. 96): resolución en <mark class="hl">30 días</mark>.</p>
+      <h4>Título V (Revisión de actos en vía administrativa)</h4>
+      <p>Revisión de oficio de actos nulos (art. 106, dictamen favorable del Consejo de Estado u órgano consultivo), declaración de lesividad de actos anulables (art. 107, plazo 4 años), revocación de actos de gravamen (art. 109.1) y rectificación de errores materiales. Recursos administrativos: <strong>Alzada</strong> (actos que no ponen fin a la vía; 1 mes acto expreso, cualquier momento silencio; resuelve en 3 meses), <strong>Potestativo de reposición</strong> (actos que ponen fin a la vía; 1 mes expreso; resuelve en 1 mes) y <strong>Extraordinario de revisión</strong> (4 años error de hecho; 3 meses resto).</p>`,
+    careful: "¡OJO AL RECORTE! NO entra el Título VI (iniciativa legislativa y potestad reglamentaria). En el art. 30, los sábados son inhábiles. En notificación electrónica son 10 días NATURALES para entenderse rechazada, mientras que para cursar la notificación son 10 días HÁBILES.",
+    highlights: "Sábados = inhábiles. Silencio sin norma = 3 meses. Notificación electrónica rechazada = 10 días naturales. Tramitación simplificada = 30 días. Alzada (resuelve 3 meses) vs. Reposición (resuelve 1 mes)."
+  },
+  {
+    id: "B1-T3", block: 1, num: 3,
+    title: "Ley 40/2015, de Régimen Jurídico del Sector Público: solo Título preliminar.",
+    content: `
+      <h4>Ámbito y principios generales (Título Preliminar, arts. 1-52)</h4>
+      <p>El Título Preliminar regula los principios de actuación y funcionamiento del sector público: servicio efectivo, simplicidad, claridad, racionalización, buena fe, confianza legítima y transparencia. Incluye las disposiciones sobre funcionamiento electrónico del sector público (sede electrónica, portal de internet, sistemas de firma, actuación administrativa automatizada).</p>
+      <h4>Órganos administrativos y competencia</h4>
+      <p>La competencia es irrenunciable. Técnicas de alteración del ejercicio de la competencia: <strong>delegación</strong> (debe publicarse; revocable en cualquier momento; no cabe delegar la propia competencia delegada ni la resolución de recursos en el mismo órgano que dictó el acto), <strong>avocación</strong> (órgano superior atrae un asunto), <strong>encomienda de gestión</strong> (actividades de carácter material o técnico, no supone cesión de titularidad), <strong>delegación de firma</strong> y <strong>suplencia</strong>.</p>
+      <h4>Órganos colegiados (arts. 15-22)</h4>
+      <p>Presidente, secretario y vocales. Constitución válida en primera convocatoria: presencia del presidente y secretario (o quienes les suplan) y la mitad al menos de sus miembros. Las decisiones se adoptan por mayoría de votos. Actas de cada sesión.</p>
+      <h4>Abstención, recusación, potestad sancionadora y responsabilidad patrimonial</h4>
+      <p><strong>Abstención y recusación (arts. 23-24):</strong> interés personal, parentesco (consanguinidad hasta 4.º grado, afinidad hasta 2.º), amistad íntima o enemistad manifiesta, haber intervenido como perito/testigo, relación de servicio en los 2 últimos años. <strong>Potestad sancionadora (arts. 25-31):</strong> legalidad, irretroactividad, tipicidad, responsabilidad, proporcionalidad, prescripción (infracciones: 3 años muy graves, 2 graves, 6 meses leves; sanciones: 3, 2 y 1 año). <strong>Responsabilidad patrimonial (arts. 32-37):</strong> lesión efectiva, evaluable económicamente e individualizada; funcionamiento normal o anormal de los servicios públicos. <strong>Convenios (arts. 47-53):</strong> plazo máximo 4 años, prorrogable hasta 4 años adicionales.</p>`,
+    careful: "¡SOLO entra el Título Preliminar! No entran los Títulos I, II ni III (AGE, sector público institucional ni relaciones interadministrativas). Recuerda los grados de parentesco en abstención: 4.º consanguinidad, 2.º afinidad.",
+    highlights: "Competencia irrenunciable. Encomienda de gestión ≠ cesión de titularidad. Prescripción sanciones: 3 años (muy graves), 2 años (graves), 1 año (leves). Convenios: duración 4 años + prórroga hasta 4 años."
+  },
+  {
+    id: "B1-T4", block: 1, num: 4,
+    title: "Contratos del sector público (I): Título preliminar y Libro Primero de la LCSP, menos el Capítulo I del Libro I.",
+    content: `
+      <h4>Título Preliminar (Ley 9/2017, LCSP)</h4>
+      <p>Objeto y ámbito subjetivo: distingue entre <strong>Administraciones Públicas</strong> (entre ellas las Universidades públicas), <strong>Poderes adjudicadores que no son AAPP</strong> y resto de entes del sector público. Tipos de contratos: <strong>obras</strong>, <strong>concesión de obras</strong>, <strong>concesión de servicios</strong>, <strong>suministro</strong> y <strong>servicios</strong> (además de contratos mixtos). Contratos sujetos a regulación armonizada (SARA) según umbrales europeos y contratos administrativos vs. privados.</p>
+      <h4>Libro Primero (excluyendo Capítulo I)</h4>
+      <ul>
+        <li><strong>Capítulo II (Partes en el contrato):</strong> órgano de contratación, responsable del contrato, capacidad y solvencia del empresario, prohibiciones de contratar, clasificación de contratistas y uniones temporales de empresarios (UTE).</li>
+        <li><strong>Capítulo III (Objeto, presupuesto base, valor estimado y precio):</strong> <em>presupuesto base de licitación</em> (límite máximo de gasto, incluido IVA), <em>valor estimado</em> (sin IVA, incluye prórrogas y modificaciones) y <em>precio</em> (cierto, generalmente pagado en dinero).</li>
+        <li><strong>Capítulo IV (Garantías):</strong> provisional (excepcional, hasta el 3% del presupuesto base de licitación sin IVA) y definitiva (por regla general <mark class="hl">5% del precio final ofertado</mark>, excluido IVA; puede exigirse complementaria hasta otro 5% en casos especiales).</li>
+      </ul>`,
+    careful: "Recorte exacto: entra el Título Preliminar y el Libro Primero MENOS el Capítulo I del Libro I. No confundas Presupuesto Base de Licitación (CON IVA) con Valor Estimado (SIN IVA).",
+    highlights: "PBL incluye IVA; Valor Estimado excluye IVA e incluye prórrogas/modificaciones. Garantía definitiva general = 5% del precio final ofertado sin IVA."
+  },
+  {
+    id: "B1-T5", block: 1, num: 5,
+    title: "Contratos del sector público (II): Capítulo I del Título I del Libro Segundo de la LCSP.",
+    content: `
+      <h4>Actuaciones preparatorias y tramitación del expediente</h4>
+      <p>Todo contrato exige la previa tramitación del <strong>expediente de contratación</strong>, que debe contener la memoria justificativa, el pliego de cláusulas administrativas particulares (PCAP), el pliego de prescripciones técnicas (PPT) y el certificado de existencia de crédito. Se distingue la tramitación <em>ordinaria</em>, <em>urgente</em> (reducción de plazos a la mitad con carácter general) y <em>de emergencia</em> (catástrofes o grave peligro; sin expediente previo).</p>
+      <h4>Contratos menores (art. 118 LCSP)</h4>
+      <p>Valor estimado inferior a <mark class="hl">40.000 euros</mark> en obras o a <mark class="hl">15.000 euros</mark> en suministros o servicios. Requieren informe del órgano de contratación motivando la necesidad y no alterar el objeto del contrato para evitar las reglas generales, aprobación del gasto y factura.</p>
+      <h4>Procedimientos de adjudicación y criterios</h4>
+      <p><strong>Abierto</strong> (cualquier empresario presenta proposición; incluye abierto simplificado y supersimplificado), <strong>restringido</strong> (solo los seleccionados tras solicitud de participación), <strong>negociado</strong> (con o sin publicidad), <strong>diálogo competitivo</strong> y <strong>asociación para la innovación</strong>. La adjudicación se realiza ordinariamente utilizando una pluralidad de criterios basados en la <strong>mejor relación calidad-precio</strong>.</p>`,
+    careful: "Ojo con los umbrales de contrato menor: 40.000 € obras / 15.000 € suministros y servicios (valor estimado, sin IVA). La tramitación de urgencia NO permite contratar verbalmente; solo la de emergencia lo permite.",
+    highlights: "Contrato menor: <40.000 € (obras) y <15.000 € (suministros/servicios). Orden habitual: memoria → PCAP/PPT → crédito → aprobación → licitación → adjudicación → formalización."
+  },
+  {
+    id: "B1-T6", block: 1, num: 6,
+    title: "Contratos del sector público (III): Título II del Libro Segundo de la LCSP.",
+    content: `
+      <h4>Prerrogativas, ejecución y modificación</h4>
+      <p>Dentro de los límites legales, el órgano de contratación ostenta prerrogativas de interpretación, resolución de dudas, modificación por interés público, declaración de responsabilidad, suspensión y resolución del contrato. La ejecución se realiza a <strong>riesgo y ventura</strong> del contratista, salvo fuerza mayor en obras.</p>
+      <h4>Modificaciones contractuales</h4>
+      <ul>
+        <li><strong>Previstas en el PCAP (art. 204):</strong> hasta un máximo del <mark class="hl">20% del precio inicial</mark>, con condiciones claras, precisas e inequívocas.</li>
+        <li><strong>No previstas (art. 205):</strong> solo por prestaciones adicionales indispensables, circunstancias sobrevenidas imprevisibles o modificaciones no sustanciales (límites porcentuales estrictos).</li>
+      </ul>
+      <h4>Extinción, cesión y subcontratación</h4>
+      <p>Los contratos se extinguen por <strong>cumplimiento</strong> (recepción y plazo de garantía) o por <strong>resolución</strong> (muerte/incapacidad, quiebra, mutuo acuerdo, demora, incumplimiento culpable). La <strong>cesión</strong> exige autorización previa y que se haya ejecutado al menos el 20% del importe (salvo concesiones). La <strong>subcontratación</strong> está permitida salvo que los pliegos o la naturaleza del contrato lo impidan; el subcontratista queda obligado solo ante el contratista principal.</p>`,
+    careful: "En el pago del precio, la Administración tiene 30 días desde la fecha de aprobación de las certificaciones de obra o documentos de conformidad. Las modificaciones previstas en PCAP nunca pueden superar el 20% del precio inicial.",
+    highlights: "Ejecución a riesgo y ventura. Modificación prevista en PCAP: máx. 20% precio inicial. Pago por la Administración: 30 días tras aprobación/conformidad."
+  },
+  {
+    id: "B1-T7", block: 1, num: 7,
+    title: "Estatuto Básico del Empleado Público (RDL 5/2015): Títulos I, II, III y IV.",
+    content: `
+      <h4>Título I (Objeto y ámbito) y Título II (Personal al servicio de las AAPP)</h4>
+      <p>El TREBEP distingue cuatro clases de empleados públicos: <strong>funcionarios de carrera</strong>, <strong>funcionarios interinos</strong> (nombramiento temporal por necesidad y urgencia; plazas vacantes máx. 3 años con carácter general), <strong>personal laboral</strong> (fijo, por tiempo indefinido o temporal) y <strong>personal eventual</strong> (funciones de confianza o asesoramiento especial).</p>
+      <h4>Título III (Derechos y deberes. Código de conducta)</h4>
+      <p>Derechos individuales (inamovilidad del funcionario de carrera, retribución, carrera profesional, formación, vacaciones) y colectivos (libertad sindical, negociación colectiva, huelga). <strong>Permisos (arts. 48-49):</strong> fallecimiento/enfermedad grave, traslado de domicilio (1 día), funciones sindicales, exámenes, nacimiento para madre biológica (16 semanas), progenitor diferente de la madre biológica (16 semanas), lactancia, deber inexcusable. <strong>Vacaciones (art. 50):</strong> <mark class="hl">22 días hábiles</mark> por año completo (sin contar sábados).</p>
+      <h4>Título IV (Adquisición y pérdida de la relación de servicio)</h4>
+      <p>Acceso basado en igualdad, mérito y capacidad. Requisitos generales: nacionalidad (española o UE según puesto), capacidad funcional, edad mínima 16 años, no estar separado mediante expediente disciplinario ni inhabilitado, titulación exigida. Causas de pérdida: renuncia, pérdida de nacionalidad, jubilación (forzosa, voluntaria, incapacidad), sanción disciplinaria de separación del servicio y pena de inhabilitación absoluta o especial.</p>`,
+    careful: "Solo entran los Títulos I, II, III y IV del TREBEP (no entran ordenación, situaciones administrativas ni régimen disciplinario del TREBEP, aunque sí en la Ley asturiana 2/2023).",
+    highlights: "4 clases de empleados públicos. Vacaciones: 22 días hábiles/año. Acceso: igualdad, mérito y capacidad. Edad mínima general: 16 años."
+  },
+  {
+    id: "B1-T8", block: 1, num: 8,
+    title: "Ley del Principado de Asturias 2/2023, de Empleo Público: Títulos I, II, III, IV, V, VI y VII.",
+    content: `
+      <h4>Ámbito y ordenación del empleo público asturiano</h4>
+      <p>La Ley 2/2023 adapta y desarrolla la normativa básica estatal en el ámbito de la Administración del Principado de Asturias y su sector público, incluyendo las particularidades aplicables al personal de administración y servicios de la Universidad de Oviedo en lo que proceda. Los <strong>Títulos I a III</strong> regulan el objeto, principios rectores, órganos superiores en materia de empleo público y clases de personal.</p>
+      <h4>Títulos IV a VII: Estructura, carrera, acceso, derechos y deberes</h4>
+      <ul>
+        <li><strong>Instrumentos de ordenación:</strong> Relación de Puestos de Trabajo (RPT), Oferta de Empleo Público (OEP) y planes de ordenación de recursos humanos.</li>
+        <li><strong>Acceso y provisión:</strong> sistemas selectivos (oposición, concurso-oposición y excepcionalmente concurso), órganos de selección independientes, concurso de traslados, libre designación y comisión de servicios.</li>
+        <li><strong>Carrera y evaluación del desempeño:</strong> carrera horizontal (progresión de grado/categoría sin cambiar de puesto), carrera vertical y promoción interna.</li>
+        <li><strong>Derechos, jornada, permisos y deberes:</strong> conciliación, teletrabajo, código ético y régimen de incompatibilidades.</li>
+      </ul>`,
+    careful: "Recuerda que en los exámenes de la Universidad de Oviedo suelen diferenciar entre lo previsto en el TREBEP estatal (RDL 5/2015) y el desarrollo propio asturiano de la Ley 2/2023.",
+    highlights: "Ley del Principado de Asturias 2/2023: regula ordenación (RPT, OEP), selección, carrera horizontal/vertical, provisión y derechos en el ámbito asturiano."
+  },
+  {
+    id: "B1-T9", block: 1, num: 9,
+    title: "Ley 8/2018, de Transparencia, Buen Gobierno y Grupos de Interés del Principado de Asturias: Título preliminar y Títulos I, II, III, IV y V.",
+    content: `
+      <h4>Publicidad activa y derecho de acceso (Títulos preliminar, I y II)</h4>
+      <p>Establece la obligación de publicar de forma periódica, actualizada, clara y en formatos reutilizables información institucional, normativa, económica, presupuestaria, de contratación y subvenciones en el Portal de Transparencia. El <strong>derecho de acceso a la información pública</strong> no requiere motivación, tiene límites tasados (seguridad, protección de datos personales, intereses económicos/comerciales) y se resuelve en el plazo máximo de <mark class="hl">1 mes</mark> (ampliable 1 mes por volumen/complejidad).</p>
+      <h4>Buen Gobierno, Grupos de Interés y Consejo de Transparencia (Títulos III, IV y V)</h4>
+      <p>El <strong>Buen Gobierno</strong> fija principios éticos y de actuación de altos cargos y directivos públicos. Regula el Registro de <strong>Grupos de Interés</strong> (lobbies) para garantizar la trazabilidad de la influencia en decisiones públicas. El <strong>Consejo de Transparencia y Buen Gobierno del Principado de Asturias</strong> actúa como órgano garante independiente ante el cual se puede interponer reclamación potestativa previa a la vía contencioso-administrativa.</p>`,
+    careful: "El plazo de resolución del derecho de acceso es de 1 mes (silencio desestimatorio si no se responde en plazo). La reclamación ante el Consejo de Transparencia es potestativa y gratuita.",
+    highlights: "Ley asturiana 8/2018: publicidad activa + derecho de acceso (no exige motivar, plazo 1 mes) + Buen Gobierno + Registro de Grupos de Interés."
+  },
+  {
+    id: "B1-T10", block: 1, num: 10,
+    title: "Ley 38/2003, General de Subvenciones: Título preliminar y Títulos I y II.",
+    content: `
+      <h4>Concepto y requisitos (Título Preliminar)</h4>
+      <p>Subvención es toda disposición dineraria realizada por la Administración a favor de personas públicas o privadas sin contraprestación directa, sujeta al cumplimiento de un objetivo o proyecto de interés público o social. Se rige por publicidad, transparencia, concurrencia, objetividad, igualdad y no discriminación.</p>
+      <h4>Procedimientos de concesión y gestión (Título I)</h4>
+      <ul>
+        <li><strong>Concurrencia competitiva (procedimiento ordinario):</strong> convocatoria pública, valoración por órgano colegiado, propuesta provisional y definitiva, resolución motivada (plazo máximo 6 meses salvo norma en contrario).</li>
+        <li><strong>Concesión directa:</strong> subvenciones nominativas en el presupuesto, impuestas por norma de rango de ley o por razones de interés público/social/humanitario debidamente acreditadas.</li>
+      </ul>
+      <h4>Reintegro de subvenciones (Título II)</h4>
+      <p>Procede el reintegro total o parcial (más intereses de demora) por obtención falseando condiciones, incumplimiento total o parcial del objetivo, incumplimiento de la obligación de justificación o adopción de acuerdos de invalidez. El derecho de la Administración a reconocer o liquidar el reintegro prescribe a los <mark class="hl">4 años</mark>.</p>`,
+    careful: "Solo entran Título Preliminar, Título I y Título II (no entran control financiero ni infracciones y sanciones de los Títulos III y IV). La prescripción del reintegro es de 4 años.",
+    highlights: "Sin contraprestación directa. Procedimiento ordinario = concurrencia competitiva. Resolución: máx. 6 meses. Prescripción del reintegro: 4 años."
+  },
+  {
+    id: "B1-T11", block: 1, num: 11,
+    title: "Ley Orgánica 3/2007, para la igualdad efectiva de mujeres y hombres: Título preliminar, Títulos I, II y IV, y Capítulo I del Título V.",
+    content: `
+      <h4>Principio de igualdad y definiciones (Título preliminar y Título I)</h4>
+      <p>Distingue <strong>discriminación directa</strong> (trato menos favorable por razón de sexo), <strong>discriminación indirecta</strong> (disposición aparentemente neutra que perjudica desproporcionadamente a personas de un sexo), <strong>acoso sexual</strong> y <strong>acoso por razón de sexo</strong>. Reconoce la <em>acción positiva</em> para corregir desigualdades de hecho y el principio de tutela judicial efectiva (inversión de la carga de la prueba ante indicios fundados).</p>
+      <h4>Políticas públicas y empleo (Títulos II y IV)</h4>
+      <p>Obliga a las Administraciones a integrar la transversalidad de género (<em>mainstreaming</em>), elaborar informes de impacto de género y garantizar la presencia equilibrada (al menos 40% y no más del 60% de cada sexo). El Título IV aborda los <strong>Planes de Igualdad</strong> en las empresas y el derecho a la conciliación.</p>
+      <h4>Empleo público (Capítulo I del Título V)</h4>
+      <p>Exige criterios de igualdad en el acceso, provisión y formación, composición equilibrada en tribunales y órganos de selección, y aprobación de un Plan de Igualdad en cada Administración pública.</p>`,
+    careful: "Presencia equilibrada significa que ningún sexo supere el 60% ni sea inferior al 40% (rango 40/60).",
+    highlights: "Discriminación directa vs. indirecta. Presencia equilibrada = 40%-60%. Inversión de la carga de la prueba ante indicios de discriminación."
+  },
+  {
+    id: "B1-T12", block: 1, num: 12,
+    title: "Ley 31/1995, de Prevención de Riesgos Laborales: Capítulos III, IV y V.",
+    content: `
+      <h4>Capítulo III (Derechos y obligaciones)</h4>
+      <p>Derecho de los trabajadores a una protección eficaz en materia de seguridad y salud. Principios de la acción preventiva (art. 15): evitar los riesgos, evaluar los que no se puedan evitar, combatirlos en su origen, adaptar el trabajo a la persona, tener en cuenta la evolución técnica, sustituir lo peligroso, planificar la prevención, anteponer la protección colectiva a la individual e impartir instrucciones adecuadas. Obligaciones del empresario: evaluación de riesgos, plan de prevención, vigilancia de la salud, información, formación y equipos de protección individual (EPI) gratuitos.</p>
+      <h4>Capítulo IV (Servicios de prevención)</h4>
+      <p>El empresario puede organizar la prevención: asumiendo personalmente la actividad (empresas pequeñas), designando uno o varios trabajadores, constituyendo un servicio de prevención propio o contratando un servicio de prevención ajeno.</p>
+      <h4>Capítulo V (Consulta y participación)</h4>
+      <p>Los <strong>Delegados de Prevención</strong> son los representantes con funciones específicas en materia de riesgos laborales. El <strong>Comité de Seguridad y Salud</strong> es el órgano paritario y colegiado de participación, obligatorio en empresas o centros de trabajo con <mark class="hl">50 o más trabajadores</mark>.</p>`,
+    careful: "El Comité de Seguridad y Salud se constituye a partir de 50 trabajadores y es paritario (igual número de Delegados de Prevención y representantes del empresario).",
+    highlights: "Prioridad: protección colectiva sobre individual. EPI gratuitos. Comité de Seguridad y Salud: obligatorio desde 50 trabajadores (paritario)."
+  },
+  {
+    id: "B2-T1", block: 2, num: 1,
+    title: "Ley 47/2003, General Presupuestaria: Título I, Capítulos I y II del Título II, y Título III.",
+    content: `
+      <h4>Título I (Ámbito de aplicación y Hacienda Pública)</h4>
+      <p>Define el sector público estatal (administrativo, empresarial y fundacional) y los derechos y obligaciones de la Hacienda Pública estatal. Los derechos económicos no pueden prescribir salvo por transcurso de <mark class="hl">4 años</mark>, al igual que el derecho al reconocimiento o liquidación de obligaciones.</p>
+      <h4>Título II, Capítulos I y II (Presupuestos Generales del Estado)</h4>
+      <p>Principios y reglas de programación presupuestaria (estabilidad, plurianualidad, transparencia, eficiencia). Definición, contenido, estructura y carácter limitativo y vinculante de los créditos presupuestarios.</p>
+      <h4>Título III (Relaciones financieras con otras Administraciones)</h4>
+      <p>Regula las transferencias y subvenciones entre el Estado y otras Administraciones públicas (incluidas las Comunidades Autónomas y Entidades Locales) y los principios de coordinación y lealtad institucional.</p>`,
+    careful: "La prescripción de derechos y obligaciones en la LGP es de 4 años. Los créditos de gastos tienen carácter limitativo y vinculante.",
+    highlights: "Prescripción general: 4 años. Créditos = carácter limitativo y vinculante. Título I, Cap. I-II del Tít. II y Tít. III."
+  },
+  {
+    id: "B2-T2", block: 2, num: 2,
+    title: "Ley Orgánica 2/2012, de Estabilidad Presupuestaria y Sostenibilidad Financiera: Capítulos I al VI.",
+    content: `
+      <h4>Principios generales (Capítulos I y II)</h4>
+      <p>Estabilidad presupuestaria (equilibrio o superávit estructural), sostenibilidad financiera (capacidad para financiar compromisos de gasto presentes y futuros), plurianualidad, transparencia, eficiencia en la asignación y utilización de los recursos públicos, responsabilidad y lealtad institucional.</p>
+      <h4>Reglas fiscales (Capítulo III)</h4>
+      <ul>
+        <li><strong>Estabilidad presupuestaria:</strong> ninguna Administración podrá incurrir en déficit estructural salvo excepciones (catástrofes, recesión grave).</li>
+        <li><strong>Regla de gasto:</strong> la variación del gasto computable no podrá superar la tasa de referencia de crecimiento del PIB a medio plazo.</li>
+        <li><strong>Límite de deuda pública:</strong> el volumen de deuda del conjunto de AAPP no podrá superar el valor de referencia del 60% del PIB.</li>
+      </ul>
+      <h4>Medidas preventivas, correctivas y coercitivas (Capítulos IV a VI)</h4>
+      <p>Seguimiento del cumplimiento, mecanismos de alerta temprana, planes económico-financieros (PEF) en caso de incumplimiento, planes de ajuste y medidas coercitivas (como la retención de transferencias o no disponibilidad de créditos).</p>`,
+    careful: "Diferencia bien entre estabilidad presupuestaria (equilibrio/superávit), sostenibilidad financiera (deuda pública sostenible) y regla de gasto (límite crecimiento del gasto según PIB).",
+    highlights: "LO 2/2012: Capítulos I al VI. Límite deuda conjunto AAPP = 60% PIB. Planes económico-financieros (PEF) ante incumplimiento."
+  },
+  {
+    id: "B2-T3", block: 2, num: 3,
+    title: "Presupuesto de la Universidad de Oviedo (I): Capítulos I y IV del Título I del RGEF (Acuerdo de 19 de enero de 2022) y Resolución del Rector vigente de elaboración del presupuesto.",
+    content: `
+      <h4>Naturaleza y estructura presupuestaria</h4>
+      <p>El presupuesto de la Universidad de Oviedo es la expresión cifrada, conjunta y sistemática de los derechos y obligaciones a liquidar durante el ejercicio económico (año natural). El Reglamento de Gestión Económica y Financiera (RGEF, Acuerdo de 19 de enero de 2022) regula en su Título I los principios presupuestarios, la elaboración, aprobación, prórroga y estructura de los estados de ingresos y gastos.</p>
+      <h4>Elaboración y aprobación</h4>
+      <p>Siguiendo las directrices de la Resolución del Rector vigente de elaboración del presupuesto, el Gerente prepara el anteproyecto con la colaboración de las unidades y centros de gasto. Es elevado al <strong>Consejo de Gobierno</strong> para su propuesta y aprobado definitivamente por el <strong>Consejo Social</strong>.</p>`,
+    careful: "Ojo con los órganos: el Consejo de Gobierno propone/informa y el Consejo Social APRUEBA el presupuesto anual.",
+    highlights: "RGEF 2022 (Cap. I y IV del Tít. I). Ejercicio = año natural. Propone Consejo de Gobierno, aprueba Consejo Social."
+  },
+  {
+    id: "B2-T4", block: 2, num: 4,
+    title: "Presupuesto de la Universidad de Oviedo (II): ejecución del gasto (art. 73 LGP, Sección 1.ª del Capítulo II de la Orden del MEH de 1 de febrero de 1996 y Anexo IV del RGEF).",
+    content: `
+      <h4>Fases de ejecución del presupuesto de gastos (art. 73 LGP)</h4>
+      <p>La ejecución del gasto público sigue cuatro fases contables sucesivas (pueden acumularse en actos mixtos como AD o ADO):</p>
+      <ol>
+        <li><strong>Autorización del gasto (A):</strong> acto por el que se acuerda la realización de un gasto determinado por cuantía cierta o aproximada, reservando crédito.</li>
+        <li><strong>Disposición o compromiso del gasto (D):</strong> acto con relevancia jurídica frente a terceros por el que se acuerda la realización de gastos previamente aprobados.</li>
+        <li><strong>Reconocimiento de la obligación (O):</strong> acto mediante el que se declara la existencia de un crédito exigible contra la Universidad por prestación recibida (regla del servicio hecho).</li>
+        <li><strong>Ordenación del pago (P) y pago material:</strong> expedición de la orden de pago contra la Tesorería universitaria.</li>
+      </ol>`,
+    careful: "La fase D (disposición/compromiso) es la que crea relación jurídica frente a terceros. La fase O exige haber acreditado la realización de la prestación (factura + conformidad).",
+    highlights: "Fases del gasto: A (Autorización) → D (Disposición/Compromiso) → O (Obligación reconocida) → P (Ordenación del pago)."
+  },
+  {
+    id: "B2-T5", block: 2, num: 5,
+    title: "Presupuesto de la Universidad de Oviedo (III): conceptos y clasificación de gastos (Sección 6.ª del Capítulo I y Capítulo III de la Orden del MEH de 1 de febrero de 1996; Título III y Anexo V del RGEF).",
+    content: `
+      <h4>Triple clasificación del gasto</h4>
+      <ul>
+        <li><strong>Clasificación orgánica:</strong> indica <em>quién</em> gasta (centro, departamento, unidad o servicio gestor).</li>
+        <li><strong>Clasificación funcional o por programas:</strong> indica <em>para qué</em> se gasta (docencia, investigación, gestión, servicios universitarios).</li>
+        <li><strong>Clasificación económica:</strong> indica <em>en qué</em> se gasta, agrupada en capítulos (1 al 9), artículos, conceptos y subconceptos.</li>
+      </ul>
+      <h4>Capítulos de la clasificación económica de gastos</h4>
+      <p><strong>Operaciones corrientes:</strong> Cap. 1 (Gastos de personal), Cap. 2 (Gastos corrientes en bienes y servicios), Cap. 3 (Gastos financieros), Cap. 4 (Transferencias corrientes). <strong>Operaciones de capital:</strong> Cap. 6 (Inversiones reales), Cap. 7 (Transferencias de capital). <strong>Operaciones financieras:</strong> Cap. 8 (Activos financieros), Cap. 9 (Pasivos financieros). <em>(El Cap. 5 es Fondo de Contingencia en el Estado).</em></p>`,
+    careful: "Recuerda la correspondencia clásica de capítulos: Cap. 1 personal, Cap. 2 bienes y servicios corrientes, Cap. 4 transferencias corrientes, Cap. 6 inversiones reales.",
+    highlights: "Orgánica (quién), Funcional/Programas (para qué), Económica (en qué: Cap. 1, 2, 3, 4 corrientes; 6 y 7 capital; 8 y 9 financieras)."
+  },
+  {
+    id: "B2-T6", block: 2, num: 6,
+    title: "Presupuesto de la Universidad de Oviedo (IV): pagos por obligaciones presupuestarias, ejercicios cerrados, anticipos de caja fija y pagos a justificar (arts. 75 a 81 LGP, Secciones 2.ª a 4.ª del Capítulo II de la Orden del MEH de 1 de febrero de 1996, Capítulo II del Título I del RGEF y Resolución del Rector de 30 de junio de 2011 sobre Anticipos de Caja Fija).",
+    content: `
+      <h4>Anticipos de Caja Fija (ACF)</h4>
+      <p>Provisiones de fondos de carácter extrapresupuestario y permanente que se entregan a cajas pagadoras y habilitaciones para atender gastos periódicos o repetitivos (material de oficina, dietas, locomoción, conservación menor) del capítulo 2. No pueden superar el importe máximo fijado en la Resolución del Rector de 30 de junio de 2011 y se reponen mediante la presentación de cuentas justificativas.</p>
+      <h4>Pagos a justificar</h4>
+      <p>Órdenes de pago presupuestarias que se expiden excepcionalmente sin la previa aportación de la documentación justificativa (art. 79 LGP). El receptor está obligado a rendir cuenta justificativa en el plazo establecido (generalmente <mark class="hl">3 meses</mark>, ampliable hasta 6 o 12 meses en supuestos específicos).</p>
+      <h4>Ejercicios cerrados</h4>
+      <p>Obligaciones debidamente contraídas y pendientes de pago al cierre del ejercicio anterior que deben imputarse al presupuesto corriente según la normativa contable y presupuestaria.</p>`,
+    careful: "Diferencia clave de examen: el ACF es EXTRAPRESUPUESTARIO y permanente (gastos repetitivos Cap. 2); el pago a justificar SÍ ES PRESUPUESTARIO y excepcional.",
+    highlights: "ACF = extrapresupuestario y permanente (reposición). Pago a justificar = presupuestario, excepcional, justificación habitual en 3 meses."
+  },
+  {
+    id: "B2-T7", block: 2, num: 7,
+    title: "Presupuesto de la Universidad de Oviedo (V): modificaciones presupuestarias (Sección 2.ª del Capítulo IV del Título II de la LGP, Sección 2.ª del Capítulo I de la Orden del MEH de 1 de febrero de 1996, Anexo VI del RGEF y Resolución del Rector de 30 de junio de 2011 sobre modificaciones de crédito).",
+    content: `
+      <h4>Tipos de modificaciones presupuestarias</h4>
+      <ul>
+        <li><strong>Crédito extraordinario:</strong> para gastos que no pueden demorarse y no existe crédito en el presupuesto.</li>
+        <li><strong>Suplemento de crédito:</strong> existe crédito, pero resulta insuficiente y no ampliable.</li>
+        <li><strong>Ampliación de crédito:</strong> créditos que de modo taxativo y explícito se declaran ampliables en función de ingresos afectados o exigencias legales.</li>
+        <li><strong>Transferencia de crédito:</strong> traspaso de dotación entre créditos de gastos (con las limitaciones legales: no pueden minorarse créditos extraordinarios ni ampliados en el mismo ejercicio, etc.).</li>
+        <li><strong>Generación de crédito:</strong> incrementa los créditos como consecuencia de determinados ingresos no previstos o superiores a los contemplados (convenios, proyectos de investigación, venta de bienes).</li>
+        <li><strong>Incorporación de remanentes de crédito:</strong> traslado de créditos comprometidos o afectados no agotados del ejercicio anterior al corriente.</li>
+      </ul>`,
+    careful: "No confundas crédito extraordinario (NO existe partida/crédito) con suplemento de crédito (SÍ existe, pero es insuficiente). En la Universidad son muy frecuentes las generaciones de crédito por proyectos de I+D+i.",
+    highlights: "Sin crédito = extraordinario. Crédito insuficiente = suplemento. Ingresos nuevos (proyectos) = generación. Traspaso entre partidas = transferencia."
+  },
+  {
+    id: "B2-T8", block: 2, num: 8,
+    title: "Sistema de retribuciones de los funcionarios: retribuciones básicas, complementarias e indemnizaciones por razón del servicio.",
+    content: `
+      <h4>Retribuciones básicas</h4>
+      <p>Se fijan en la Ley de Presupuestos Generales del Estado para cada subgrupo de clasificación profesional (A1, A2, C1, C2, etc.):</p>
+      <ul>
+        <li><strong>Sueldo:</strong> cuantía asignada a cada subgrupo o grupo (para un Administrativo es el <strong>Subgrupo C1</strong>).</li>
+        <li><strong>Trienios:</strong> cantidad fija igual para cada subgrupo por cada 3 años de servicio.</li>
+        <li><strong>Pagas extraordinarias:</strong> dos al año (junio y diciembre), por importe cada una de una mensualidad de retribuciones básicas y de la totalidad de las retribuciones complementarias (salvo productividad y gratificaciones).</li>
+      </ul>
+      <h4>Retribuciones complementarias e indemnizaciones</h4>
+      <ul>
+        <li><strong>Complemento de destino:</strong> correspondiente al nivel del puesto desempeñado (intervalos por subgrupo; p. ej., C1 suele abarcar niveles 11 a 22).</li>
+        <li><strong>Complemento específico:</strong> dificultad técnica, dedicación, responsabilidad, incompatibilidad o peligrosidad.</li>
+        <li><strong>Complemento de productividad:</strong> especial rendimiento, actividad extraordinaria o interés.</li>
+        <li><strong>Gratificaciones por servicios extraordinarios:</strong> fuera de la jornada normal (no pueden ser fijas ni periódicas).</li>
+        <li><strong>Indemnizaciones por razón del servicio (RD 462/2002):</strong> dietas (manutención y alojamiento), gastos de viaje/locomoción y asistencias (tribunales, órganos colegiados).</li>
+      </ul>`,
+    careful: "Los trienios y el sueldo son retribuciones BÁSICAS; el destino, específico, productividad y gratificaciones son COMPLEMENTARIAS. Las dietas NO son retribuciones, sino indemnizaciones.",
+    highlights: "Básicas: sueldo, trienios y pagas extras (2/año). Complementarias: destino, específico, productividad y gratificaciones. Indemnizaciones: dietas, viajes, asistencias."
+  },
+  {
+    id: "B2-T9", block: 2, num: 9,
+    title: "Régimen económico de la matrícula de enseñanzas universitarias oficiales, becas, ayudas y exenciones (Decreto de precios públicos vigente).",
+    content: `
+      <h4>Precios públicos universitarios</h4>
+      <p>El Decreto de precios públicos del Principado de Asturias vigente para el curso académico fija el importe del crédito ECTS en Grado, Máster habilitante, Máster no habilitante y Doctorado según el grado de experimentalidad de la titulación y el número de matrícula (primera, segunda, tercera y sucesivas, con recargo progresivo). También recoge las tarifas de secretaría (apertura de expediente, expedición de títulos, traslados y certificaciones).</p>
+      <h4>Becas, ayudas y exenciones</h4>
+      <ul>
+        <li><strong>Becarios de carácter general (MEFP/Estado):</strong> exención de los precios públicos por créditos en primera matrícula.</li>
+        <li><strong>Exenciones y bonificaciones legales:</strong> familia numerosa (general: 50% de exención; especial: 100%), personas con discapacidad igual o superior al 33% (exención total), víctimas de terrorismo y de violencia de género (exención total), matrículas de honor en Bachillerato/CFGS o en asignaturas del curso anterior.</li>
+      </ul>`,
+    careful: "Las exenciones suelen aplicarse a los precios por servicios académicos (créditos), no siempre a las tasas administrativas de secretaría o seguro escolar, salvo disposición expresa.",
+    highlights: "Precio por crédito según experimentalidad y n.º de matrícula. Familia numerosa general = 50%, especial = 100%. Discapacidad ≥33% = exención."
+  },
+  {
+    id: "B3-T1", block: 3, num: 1,
+    title: "Ley Orgánica 2/2023, del Sistema Universitario (I): Título preliminar y Títulos I, II, III, IV, V, VI y VII.",
+    content: `
+      <h4>Disposiciones generales, funciones y autonomía (Tít. Preliminar y I-II)</h4>
+      <p>La LOSU (LO 2/2023) sustituye a la LOU. Regula las funciones del sistema universitario (docencia, investigación, transferencia, internacionalización y compromiso social), la creación y reconocimiento de universidades, el principio de <strong>autonomía universitaria</strong> y el marco de calidad y acreditación.</p>
+      <h4>Docencia, investigación, internacionalización y universidad-sociedad (Tít. III-VI)</h4>
+      <p>Establece la estructura de enseñanzas (Grado, Máster, Doctorado), la formación a lo largo de la vida (microcredenciales), la promoción de la ciencia abierta y la transferencia de conocimiento, y la cooperación interuniversitaria.</p>
+      <h4>Estudiantado (Título VII)</h4>
+      <p>Reconoce derechos y deberes del estudiantado, la participación activa en los órganos de gobierno (Claustro, Consejo de Gobierno, juntas de centro), las becas y ayudas, el paro académico y la protección contra el acoso.</p>`,
+    careful: "La LOSU introduce la figura del paro académico como derecho del estudiantado y refuerza el concepto de ciencia abierta y microcredenciales.",
+    highlights: "LO 2/2023 (LOSU): autonomía universitaria, Grado/Máster/Doctorado, ciencia abierta, derechos del estudiantado (Título VII)."
+  },
+  {
+    id: "B3-T2", block: 3, num: 2,
+    title: "Ley Orgánica 2/2023, del Sistema Universitario (II): Capítulos I, II y III del Título IX, Título X y disposiciones.",
+    content: `
+      <h4>Gobernanza de las universidades públicas (Título IX, Cap. I-III)</h4>
+      <ul>
+        <li><strong>Órganos colegiados:</strong> Claustro Universitario (máximo órgano de representación), Consejo de Gobierno (órgano máximo de gobierno), Consejo Social (participación de la sociedad) y Juntas de Facultad/Escuela / Consejos de Departamento.</li>
+        <li><strong>Órganos unipersonales:</strong> Rector/a (elegido por sufragio universal ponderado para un mandato de <mark class="hl">6 años improrrogable y no renovable</mark>), Vicerrectores, Secretario General, Gerente y Decanos/Directores de centro o departamento.</li>
+      </ul>
+      <h4>Régimen del personal (Título X) y Disposiciones</h4>
+      <p>Regula la ordenación del Personal Docente e Investigador (PDI: funcionarios y laborales —profesor ayudante doctor, permanente laboral, asociado, etc.—) y del Personal Técnico, de Gestión y de Administración y Servicios (<strong>PTGAS</strong>, denominación actual en la LOSU del antiguo PAS).</p>`,
+    careful: "¡Cambio clave de la LOSU! El mandato del Rector pasa a ser de 6 años improrrogable y no renovable. El PAS pasa a denominarse PTGAS.",
+    highlights: "Rector/a = 6 años, improrrogable y no renovable. Nuevo nombre: PTGAS (Personal Técnico, de Gestión y de Administración y Servicios)."
+  },
+  {
+    id: "B3-T3", block: 3, num: 3,
+    title: "Estatutos de la Universidad de Oviedo, Decreto 77/2024 (I): Títulos I, II y III.",
+    content: `
+      <h4>Naturaleza, estructura y comunidad (Títulos I y II)</h4>
+      <p>Los Estatutos de la Universidad de Oviedo (Decreto 77/2024) regulan la naturaleza, autonomía, símbolos y misión de la institución. Desarrollan su estructura académica y administrativa: <strong>Facultades y Escuelas</strong>, <strong>Departamentos</strong>, <strong>Institutos Universitarios de Investigación</strong> y Escuelas de Doctorado.</p>
+      <h4>Órganos de gobierno y representación (Título III)</h4>
+      <p>Regula la composición, elección y funciones del Claustro Universitario, Consejo de Gobierno, Consejo Social, Rector/a, Vicerrectorados, Secretaría General, Gerencia, Juntas de Facultad/Escuela y Consejos de Departamento, adaptados al marco de la LOSU.</p>`,
+    careful: "Los Estatutos vigentes son el Decreto 77/2024 (sustituyen a los anteriores de 2010).",
+    highlights: "Decreto 77/2024: Títulos I (naturaleza/fines), II (estructura académica) y III (órganos de gobierno)."
+  },
+  {
+    id: "B3-T4", block: 3, num: 4,
+    title: "Estatutos de la Universidad de Oviedo, Decreto 77/2024 (II): Títulos IV, VI y VII y disposiciones (sin Título V).",
+    content: `
+      <h4>Títulos IV, VI y VII</h4>
+      <p>Abarcan la regulación estatutaria de la <strong>actividad universitaria</strong> (docencia, estudio, investigación y transferencia), los <strong>medios personales y su régimen</strong> (PDI y PTGAS en lo no reservado al Título V) y el <strong>régimen económico, financiero y patrimonial</strong> de la Universidad de Oviedo, junto con la reforma de los Estatutos y sus disposiciones adicionales, transitorias y finales.</p>`,
+    careful: "¡OJO AL RECORTE EXACTO! El Título V de los Estatutos (Decreto 77/2024) NO entra en el temario.",
+    highlights: "Entran Títulos IV, VI y VII + disposiciones. Excluido expresamente el Título V."
+  },
+  {
+    id: "B3-T5", block: 3, num: 5,
+    title: "Ley 14/2011, de la Ciencia, la Tecnología y la Innovación: Título preliminar y Títulos I, II, III y IV.",
+    content: `
+      <h4>Gobernanza y agentes del sistema (Tít. Preliminar y I)</h4>
+      <p>Define el Sistema Español de Ciencia, Tecnología e Innovación (SECTI), integrado por las Administraciones públicas, las universidades, los Organismos Públicos de Investigación (OPI), los centros tecnológicos y las empresas innovadoras. Establece la Estrategia Española de CTI y los planes estatales.</p>
+      <h4>Recursos humanos, investigación e internacionalización (Tít. II-IV)</h4>
+      <p>Regula los contratos específicos del personal investigador: contrato <strong>predoctoral</strong> (máx. 4 años), contrato de <strong>acceso de personal investigador doctor</strong>, contrato de <strong>investigador distinguido</strong> y contrato de actividades científico-técnicas. Impulsa la ciencia abierta, la igualdad de género en la I+D+i y la transferencia de resultados.</p>`,
+    careful: "El contrato predoctoral tiene una duración máxima general de 4 años (ampliable hasta 6 años en casos de discapacidad).",
+    highlights: "SECTI. Contratos de investigación: predoctoral (máx. 4 años), acceso doctor, investigador distinguido y actividades científico-técnicas."
+  },
+  {
+    id: "B3-T6", block: 3, num: 6,
+    title: "Enseñanzas universitarias oficiales del EEES, RD 822/2021: Capítulos I a VI y VIII, y disposiciones adicionales 1.ª y 2.ª (sin Capítulo VII).",
+    content: `
+      <h4>Organización de enseñanzas oficiales</h4>
+      <p>El RD 822/2021 estructura las enseñanzas universitarias oficiales en tres ciclos del EEES:</p>
+      <ul>
+        <li><strong>Grado:</strong> 240 créditos ECTS (excepcionalmente 180, 300 o 360 según directrices UE). Incluye un Trabajo de Fin de Grado (TFG).</li>
+        <li><strong>Máster Universitario:</strong> 60, 90 o 120 créditos ECTS. Incluye un Trabajo de Fin de Máster (TFM).</li>
+        <li><strong>Doctorado:</strong> enfocado en la adquisición avanzada de competencias investigadoras y elaboración de la tesis doctoral.</li>
+      </ul>
+      <p>Regula también el sistema de créditos ECTS (1 crédito = 25-30 horas de trabajo del estudiante), la verificación, el seguimiento, la modificación y la renovación de la acreditación de los títulos.</p>`,
+    careful: "¡OJO AL RECORTE! NO entra el Capítulo VII del RD 822/2021. Sí entran los Capítulos I a VI, VIII y las DA 1.ª y 2.ª.",
+    highlights: "Grado = 240 ECTS. Máster = 60, 90 o 120 ECTS. 1 ECTS = 25-30 horas. Sin Capítulo VII."
+  },
+  {
+    id: "B3-T7", block: 3, num: 7,
+    title: "Acceso y admisión a Grado, RD 534/2024: Capítulos I a VI y disposiciones adicionales.",
+    content: `
+      <h4>Vías de acceso y prueba PAU (RD 534/2024)</h4>
+      <p>Establece las condiciones de acceso a enseñanzas universitarias oficiales de Grado: título de Bachiller + superación de la Prueba de Acceso a la Universidad (PAU), Técnicos Superiores de FP, Artes Plásticas o Deportes, mayores de 25, 40 (experiencia laboral) y 45 años, titulados universitarios y estudiantes procedentes de sistemas educativos extranjeros.</p>
+      <h4>Admisión y reserva de plazas</h4>
+      <p>Define la ponderación de la nota de admisión (hasta 14 puntos sumando materias de la fase específica/voluntaria) y los cupos de reserva (discapacidad 5%, deportistas de alto nivel/rendimiento 3%, mayores de 25/40/45 años, titulados).</p>`,
+    careful: "El RD 534/2024 es la norma actual que regula el acceso a Grado y sustituye al RD 412/2014 en esta materia.",
+    highlights: "Nota de admisión hasta 14 puntos. Cupos: 5% discapacidad, 3% deportistas de alto nivel/rendimiento."
+  },
+  {
+    id: "B3-T8", block: 3, num: 8,
+    title: "Enseñanzas oficiales de doctorado, RD 99/2011: artículos 1 al 16 y disposiciones adicionales.",
+    content: `
+      <h4>Organización, admisión y duración (arts. 1-16)</h4>
+      <p>Los estudios de doctorado se organizan en <strong>programas de doctorado</strong> adscritos a una Escuela de Doctorado. Requisitos de acceso: títulos oficiales de Grado y Máster (o 300 ECTS totales con al menos 60 de nivel Máster). La duración máxima en la redacción vigente es de <mark class="hl">4 años a tiempo completo</mark> (prorrogable 1 año más) y 7 años a tiempo parcial (prorrogable 1 año).</p>
+      <h4>Tesis doctoral y menciones</h4>
+      <p>Requiere documento de actividades, plan de investigación, director/a de tesis, evaluación anual y defensa pública ante tribunal. Contempla la mención internacional, la mención industrial y la cotutela internacional.</p>`,
+    careful: "La duración del doctorado se ajustó en reformas recientes: 4 años a tiempo completo (más 1 de prórroga) y 7 años a tiempo parcial.",
+    highlights: "Acceso general: Grado + Máster (300 ECTS, ≥60 de Máster). Duración TC: 4 años (+1 prórroga). Defensa pública de tesis."
+  },
+  {
+    id: "B3-T9", block: 3, num: 9,
+    title: "Matrícula en enseñanzas oficiales de Grado, Máster y Doctorado y normas de progreso y permanencia en la Universidad de Oviedo.",
+    content: `
+      <h4>Modalidades y plazos de matrícula</h4>
+      <p>Regula la matrícula a <strong>tiempo completo</strong> y a <strong>tiempo parcial</strong> (por motivos laborales, familiares, discapacidad, deportistas, etc.), la ampliación de matrícula en el segundo semestre, la anulación total o parcial (con o sin devolución de precios según plazo) y la modificación de matrícula.</p>
+      <h4>Progreso y permanencia</h4>
+      <p>Establece el número mínimo de créditos que debe superar el estudiantado de nuevo ingreso en el primer curso y en los siguientes para continuar estudios, así como el límite de convocatorias por asignatura (habitualmente hasta 6 convocatorias, con posibilidad de convocatoria de gracia/extraordinaria en supuestos tasados) y las causas justificadas de dispensa.</p>`,
+    careful: "Diferencia bien entre anulación de matrícula de oficio (por impago de recibos) y a instancia del estudiante dentro del plazo de devolución.",
+    highlights: "Matrícula tiempo completo vs. parcial. Límite de créditos mínimos de progreso en primer año y máximo de convocatorias."
+  },
+  {
+    id: "B3-T10", block: 3, num: 10,
+    title: "Expedición de títulos universitarios oficiales, RD 1002/2010: Capítulos I a V y Suplemento Europeo al Título.",
+    content: `
+      <h4>Expedición y registro</h4>
+      <p>Los títulos universitarios oficiales (Grado, Máster, Doctorado) tienen carácter oficial y validez en todo el territorio nacional. Se expiden en nombre del Rey por el Rector o Rectora de la Universidad y se inscriben en el Registro Nacional de Titulados Universitarios Oficiales. Regula el resguardo provisional (con idéntico valor hasta la entrega del título), los duplicados (extravío, deterioro, rectificación de datos) y los títulos conjuntos.</p>
+      <h4>Suplemento Europeo al Título (SET)</h4>
+      <p>Documento que acompaña al título oficial con información unificada, personalizada y en español y al menos otra lengua oficial de la UE sobre los estudios cursados, el nivel, las competencias adquiridas y el sistema de calificaciones, facilitando la movilidad europea.</p>`,
+    careful: "El resguardo provisional del título tiene efectos oficiales hasta la expedición definitiva, pero exige haber abonado las tasas correspondientes.",
+    highlights: "Expedido por el Rector en nombre del Rey. SET: acompaña al título oficial en español y otra lengua UE."
+  },
+  {
+    id: "B3-T11", block: 3, num: 11,
+    title: "Resolución del Rector por la que se aprueba la estructura general de gobierno, funciones y organización administrativa: Títulos I, II, III y IV.",
+    content: `
+      <h4>Estructura de gobierno y administración</h4>
+      <p>Detalla las competencias y organización de los <strong>Vicerrectorados</strong>, la <strong>Secretaría General</strong> y la <strong>Gerencia</strong> (dependencia jerárquica del Rector y funciones de gestión de los servicios administrativos y económicos).</p>
+      <h4>Organización administrativa (Títulos III y IV)</h4>
+      <p>Organiza la administración universitaria en áreas, servicios, secciones, negociados y unidades de gestión de campus/centros, delimitando las relaciones de coordinación entre los servicios centrales y las administraciones de Facultades, Escuelas y Departamentos.</p>`,
+    careful: "El Gerente dirige los servicios administrativos y económicos bajo la dependencia del Rector y se rige por las directrices del Consejo de Gobierno y del Consejo Social.",
+    highlights: "Resolución del Rector (Tít. I-IV): Vicerrectorados, Secretaría General, Gerencia y jerarquía de áreas/servicios/secciones/negociados."
+  },
+  {
+    id: "B4-T1", block: 4, num: 1,
+    title: "Explorador de Windows: gestión de carpetas y archivos, búsquedas, herramientas Este equipo y Acceso rápido, accesorios y herramientas del sistema.",
+    content: `
+      <h4>Gestión de archivos, carpetas y vistas</h4>
+      <p>El Explorador de Windows permite crear, renombrar (<strong>F2</strong>), copiar (<strong>Ctrl+C</strong>), cortar (<strong>Ctrl+X</strong>), pegar (<strong>Ctrl+V</strong>), eliminar (<strong>Supr</strong> a papelera; <strong>Mayús+Supr</strong> borrado permanente) y seleccionar todo (<strong>Ctrl+E</strong> o Ctrl+A). Incluye panel de navegación, barra de direcciones (ruta de acceso) y opciones de vista (detalles, iconos, ordenar, agrupar).</p>
+      <h4>Acceso rápido, Este equipo y búsquedas</h4>
+      <p><strong>Acceso rápido / Inicio:</strong> agrupa carpetas frecuentes/ancladas y archivos recientes. <strong>Este equipo:</strong> muestra unidades de disco, almacenamiento y dispositivos conectados. Las <strong>búsquedas</strong> permiten usar comodines (<code>*</code> para cualquier cadena, <code>?</code> para un carácter) y filtros por tipo, fecha de modificación o tamaño.</p>
+      <h4>Accesorios y herramientas del sistema</h4>
+      <p>Bloc de notas, Recortes, Paint, Liberador de espacio en disco, Desfragmentar y optimizar unidades, Administrador de tareas (<strong>Ctrl+Mayús+Esc</strong>) y Configuración/Panel de control.</p>`,
+    careful: "Atajos clásicos de examen: Mayús+Supr borra sin pasar por la Papelera de reciclaje. Ctrl+Mayús+Esc abre directamente el Administrador de tareas.",
+    highlights: "F2 = renombrar. Mayús+Supr = borrado permanente. * y ? = comodines de búsqueda. Ctrl+Mayús+Esc = Administrador de tareas."
+  },
+  {
+    id: "B4-T2", block: 4, num: 2,
+    title: "Correo electrónico (Outlook 365): conceptos elementales, entorno de trabajo, enviar, recibir, responder, reenviar y crear mensajes, reglas de mensaje y libreta de direcciones.",
+    content: `
+      <h4>Entorno de trabajo y envío de mensajes</h4>
+      <p>Estructura clásica: panel de carpetas (Bandeja de entrada, Elementos enviados, Borradores, Correo no deseado, Elementos eliminados), lista de mensajes y panel de lectura. Campos de destinatario: <strong>Para</strong> (destinatario principal), <strong>CC</strong> (con copia visible) y <strong>CCO</strong> (con copia oculta: los demás destinatarios no ven esas direcciones).</p>
+      <h4>Acciones, reglas y libreta de direcciones</h4>
+      <ul>
+        <li><strong>Responder</strong> (solo al remitente), <strong>Responder a todos</strong> (remitente + Para + CC, nunca a CCO) y <strong>Reenviar</strong> (envía el mensaje y adjuntos a nuevos destinatarios).</li>
+        <li><strong>Reglas de mensaje:</strong> automatizan acciones (mover a carpeta, reenviar, marcar, eliminar) al recibir o enviar mensajes que cumplan determinadas condiciones (remitente, asunto, palabras clave).</li>
+        <li><strong>Libreta de direcciones y Contactos:</strong> permite guardar datos de personas, crear listas de contactos (grupos) y consultar la Lista global de direcciones (GAL) corporativa.</li>
+      </ul>`,
+    careful: "Pregunta clásica: si haces «Responder a todos» en un mensaje en el que alguien iba en CCO, esa persona NO recibe tu respuesta.",
+    highlights: "CC = copia visible; CCO = copia oculta. Responder a todos excluye CCO. Reglas = automatización de clasificación y acciones."
+  }
+];
+
+const MAPS_AND_SCRIPTS = [
+  {
+    block: 1,
+    title: "Bloque I — Derecho Administrativo y Laboral (12 temas)",
+    nodes: [
+      { h: "Fuentes y Ley 39/2015", items: ["LO (mayoría abs.) / D-ley (30 días)", "Reglamento UE directo vs Directiva", "LPACAP sin Título VI", "Silencio 3 meses · Notif. elect. 10 d nat."] },
+      { h: "Ley 40/2015 y LCSP", items: ["Solo Tít. Preliminar Ley 40/2015", "PBL (con IVA) vs VE (sin IVA)", "Menor: <40k obras / <15k sum-serv", "Modificación prevista PCAP: máx. 20%"] },
+      { h: "Empleo Público y Transparencia", items: ["TREBEP (Tít. I-IV) · Vacaciones 22 d", "Ley Asturias 2/2023 (Tít. I-VII)", "Ley 8/2018 Transparencia: acceso 1 mes", "Subvenciones: reintegro prescribe 4 años"] },
+      { h: "Igualdad y PRL", items: ["LO 3/2007: presencia 40-60%", "Acoso sexual / por razón de sexo", "PRL Cap. III-V: EPI gratuitos", "Comité Seg. y Salud: ≥50 trabajadores"] }
+    ],
+    script: "Resumen del Bloque uno, Derecho Administrativo y Laboral. Recuerda tres ideas esenciales: primera, la Ley Orgánica requiere mayoría absoluta del Congreso y el Decreto-ley se convalida en treinta días; el Reglamento europeo es directamente aplicable y la Directiva obliga en el resultado. Segunda, en la Ley treinta y nueve de dos mil quince no entra el Título sexto; los sábados son inhábiles y la notificación electrónica se entiende rechazada a los diez días naturales. Tercera, en contratación pública, el presupuesto base de licitación incluye IVA y el valor estimado no; el contrato menor es inferior a cuarenta mil euros en obras y quince mil en suministros o servicios. Termina fijando los plazos: acceso a transparencia un mes, reintegro de subvenciones cuatro años y Comité de Seguridad y Salud desde cincuenta trabajadores."
+  },
+  {
+    block: 2,
+    title: "Bloque II — Gestión económico-financiera (9 temas)",
+    nodes: [
+      { h: "LGP y LO 2/2012", items: ["Prescripción: 4 años", "Estabilidad, sostenibilidad y regla gasto", "Límite deuda pública: 60% PIB"] },
+      { h: "Ejecución del gasto (ADOP)", items: ["A: Autorización", "D: Disposición/Compromiso (3.º)", "O: Obligación (servicio hecho)", "P: Ordenación del pago"] },
+      { h: "Clasificación y Pagos", items: ["Orgánica, funcional y económica", "ACF: extrapresupuestario Cap. 2", "Pagos a justificar: presupuestario"] },
+      { h: "Modificaciones, Nómina y Tasas", items: ["Extraordinario vs Suplemento", "Básicas: sueldo, trienios, pagas extras", "Familia num.: 50% gen. / 100% esp."] }
+    ],
+    script: "Resumen del Bloque dos, Gestión económico-financiera. El presupuesto de la Universidad de Oviedo lo propone el Consejo de Gobierno y lo aprueba el Consejo Social. La ejecución del gasto sigue cuatro fases: A de autorización, D de disposición o compromiso frente a terceros, O de reconocimiento de la obligación tras el servicio hecho, y P de ordenación del pago. No confundas el anticipo de caja fija, que es extrapresupuestario y permanente para gastos corrientes del capítulo dos, con el pago a justificar, que es presupuestario y excepcional. En retribuciones, recuerda que sueldo, trienios y pagas extras son básicas, mientras que destino, específico, productividad y gratificaciones son complementarias."
+  },
+  {
+    block: 3,
+    title: "Bloque III — Derecho y gestión universitaria (11 temas)",
+    nodes: [
+      { h: "LOSU y Estatutos 77/2024", items: ["Rector/a: 6 años improrrogable", "PAS pasa a llamarse PTGAS", "Estatutos sin Título V"] },
+      { h: "Ciencia y EEES (RD 822/2021)", items: ["Contrato predoctoral: máx. 4 años", "Grado 240 · Máster 60/90/120 ECTS", "Sin Capítulo VII del RD 822/2021"] },
+      { h: "Acceso, Doctorado y Matrícula", items: ["RD 534/2024: nota hasta 14 pts", "Doctorado TC: 4 años (+1 prórroga)", "Matrícula TC vs TP y permanencia"] },
+      { h: "Títulos y Organización", items: ["Expedición: Rector en nombre del Rey", "SET: español + otra lengua UE", "Resolución estructura: Tít. I-IV"] }
+    ],
+    script: "Resumen del Bloque tres, Derecho y gestión universitaria. Con la nueva Ley Orgánica del Sistema Universitario, el mandato del Rector o Rectora es de seis años improrrogables y el antiguo PAS pasa a denominarse PTGAS. En los Estatutos de la Universidad de Oviedo, Decreto setenta y siete de dos mil veinticuatro, recuerda que el Título quinto queda excluido del temario. En el Real Decreto ochocientos veintidós de dos mil veintiuno tampoco entra el Capítulo séptimo. Fija las cifras: Grado doscientos cuarenta créditos, Máster sesenta, noventa o ciento veinte, doctorado a tiempo completo cuatro años prorrogable uno más, y nota de admisión a Grado hasta catorce puntos."
+  },
+  {
+    block: 4,
+    title: "Bloque IV — Informática básica y ofimática (2 temas)",
+    nodes: [
+      { h: "Explorador de Windows", items: ["F2 renombrar · Ctrl+E/A todo", "Mayús+Supr borrado permanente", "Comodines: * y ?", "Ctrl+Mayús+Esc Admin. tareas"] },
+      { h: "Outlook 365", items: ["Para / CC (visible) / CCO (oculta)", "Responder a todos excluye CCO", "Reglas: automatizar acciones", "Libreta de direcciones y GAL"] }
+    ],
+    script: "Resumen del Bloque cuatro, Informática básica y ofimática. En el Explorador de Windows, domina los atajos: F dos para renombrar, mayúsculas más suprimir para borrar sin pasar por la papelera, y control más mayúsculas más escape para abrir el administrador de tareas. En Outlook tres seis cinco, recuerda la diferencia entre CC, copia visible, y CCO, copia oculta; al pulsar responder a todos nunca se envía respuesta a quien estaba en CCO. Las reglas de mensaje permiten automatizar movimientos a carpetas o reenvíos según el remitente o el asunto."
+  }
+];
+
+const QUESTIONS = [
+  { id: "Q1", block: 1, topicId: "B1-T1", q: "¿En qué plazo debe ser convalidado o derogado un Decreto-ley por el Congreso de los Diputados?", opts: ["15 días", "30 días", "2 meses", "3 meses"], ans: 1, exp: "El Decreto-ley debe ser sometido a debate y votación de totalidad en el Congreso en el plazo de 30 días siguientes a su promulgación." },
+  { id: "Q2", block: 1, topicId: "B1-T1", q: "¿Qué instrumento normativo de la Unión Europea tiene alcance general, es obligatorio en todos sus elementos y directamente aplicable en cada Estado miembro?", opts: ["Directiva", "Recomendación", "Reglamento", "Dictamen"], ans: 2, exp: "El Reglamento UE es directamente aplicable sin necesidad de norma nacional de transposición." },
+  { id: "Q3", block: 1, topicId: "B1-T2", q: "Según la Ley 39/2015 (art. 43), una notificación electrónica se entiende rechazada cuando hayan transcurrido desde su puesta a disposición sin acceder a su contenido:", opts: ["5 días hábiles", "10 días hábiles", "10 días naturales", "15 días naturales"], ans: 2, exp: "Art. 43.2 Ley 39/2015: se entiende rechazada transcurridos 10 días naturales desde la puesta a disposición." },
+  { id: "Q4", block: 1, topicId: "B1-T5", q: "¿Cuál es el umbral máximo de valor estimado para un contrato menor de suministros o servicios en la LCSP?", opts: ["15.000 euros", "18.000 euros", "40.000 euros", "50.000 euros"], ans: 0, exp: "Art. 118 LCSP: inferior a 40.000 € en obras y a 15.000 € en suministros o servicios." },
+  { id: "Q5", block: 1, topicId: "B1-T7", q: "Según el art. 50 del TREBEP, los funcionarios públicos tienen derecho a disfrutar de unas vacaciones anuales retribuidas de:", opts: ["20 días hábiles", "22 días hábiles", "25 días naturales", "30 días hábiles"], ans: 1, exp: "Art. 50 TREBEP: 22 días hábiles por año completo de servicio (sin contar los sábados como hábiles)." },
+  { id: "Q6", block: 1, topicId: "B1-T12", q: "Conforme a la Ley 31/1995 de PRL, ¿a partir de cuántos trabajadores es obligatorio constituir un Comité de Seguridad y Salud?", opts: ["25 trabajadores", "30 trabajadores", "50 trabajadores", "100 trabajadores"], ans: 2, exp: "Art. 38 LPRL: en todas las empresas o centros de trabajo que cuenten con 50 o más trabajadores." },
+  { id: "Q7", block: 2, topicId: "B2-T1", q: "Según la Ley 47/2003 General Presupuestaria, el derecho al reconocimiento o liquidación de las obligaciones prescribe, con carácter general, a los:", opts: ["2 años", "4 años", "5 años", "10 años"], ans: 1, exp: "Art. 25 LGP: prescripción general de 4 años." },
+  { id: "Q8", block: 2, topicId: "B2-T2", q: "En la LO 2/2012 de Estabilidad Presupuestaria, el límite de volumen de deuda del conjunto de las Administraciones Públicas se fija en el:", opts: ["40% del PIB", "50% del PIB", "60% del PIB", "75% del PIB"], ans: 2, exp: "Art. 13 LO 2/2012: valor de referencia del 60% del PIB." },
+  { id: "Q9", block: 2, topicId: "B2-T4", q: "¿Qué fase de ejecución del gasto público tiene relevancia jurídica frente a terceros?", opts: ["Autorización (A)", "Disposición o compromiso (D)", "Previsión (PR)", "Retención de crédito (RC)"], ans: 1, exp: "Art. 73 LGP: la disposición o compromiso (D) vincula a la Administración con un tercero." },
+  { id: "Q10", block: 2, topicId: "B2-T5", q: "En la clasificación económica de los gastos presupuestarios, ¿a qué capítulo pertenecen las inversiones reales?", opts: ["Capítulo 2", "Capítulo 4", "Capítulo 6", "Capítulo 7"], ans: 2, exp: "Cap. 6 = Inversiones reales (operaciones de capital)." },
+  { id: "Q11", block: 2, topicId: "B2-T6", q: "Los anticipos de caja fija (ACF) tienen carácter:", opts: ["Presupuestario y excepcional", "Extrapresupuestario y permanente", "Solo para inversiones reales (Cap. 6)", "Exclusivo de ejercicios cerrados"], ans: 1, exp: "Son provisiones extrapresupuestarias y permanentes para gastos repetitivos del capítulo 2." },
+  { id: "Q12", block: 2, topicId: "B2-T8", q: "¿Cuál de los siguientes conceptos es una retribución BÁSICA de los funcionarios?", opts: ["Complemento de destino", "Complemento específico", "Trienios", "Complemento de productividad"], ans: 2, exp: "Son básicas: sueldo, trienios y pagas extraordinarias." },
+  { id: "Q13", block: 3, topicId: "B3-T2", q: "Según la LOSU (LO 2/2023), ¿cuál es la duración del mandato del Rector o Rectora?", opts: ["4 años renovable una vez", "5 años improrrogable", "6 años improrrogable y no renovable", "4 años sin límite"], ans: 2, exp: "La LOSU establece un mandato único de 6 años, improrrogable y no renovable." },
+  { id: "Q14", block: 3, topicId: "B3-T3", q: "¿Qué norma aprueba los Estatutos vigentes de la Universidad de Oviedo incluidos en el temario?", opts: ["Decreto 12/2010", "Decreto 77/2024", "Decreto 50/2021", "Ley 2/2023"], ans: 1, exp: "Los Estatutos vigentes de la Universidad de Oviedo son el Decreto 77/2024." },
+  { id: "Q15", block: 3, topicId: "B3-T6", q: "Según el RD 822/2021, ¿qué extensión en créditos ECTS tienen con carácter general las enseñanzas de Máster Universitario?", opts: ["30 o 60 ECTS", "60, 90 o 120 ECTS", "120 o 180 ECTS", "240 ECTS"], ans: 1, exp: "El Máster Universitario tiene 60, 90 o 120 créditos ECTS." },
+  { id: "Q16", block: 3, topicId: "B3-T7", q: "En el RD 534/2024 de acceso y admisión a Grado, ¿qué porcentaje de reserva de plazas corresponde a estudiantes con discapacidad?", opts: ["3%", "5%", "7%", "10%"], ans: 1, exp: "El cupo de reserva para estudiantes con discapacidad es del 5%." },
+  { id: "Q17", block: 3, topicId: "B3-T8", q: "Según la redacción vigente del RD 99/2011 de doctorado, ¿cuál es la duración máxima general de los estudios de doctorado a tiempo completo (sin prórroga)?", opts: ["3 años", "4 años", "5 años", "6 años"], ans: 1, exp: "Duración máxima general de 4 años a tiempo completo (prorrogable 1 año más)." },
+  { id: "Q18", block: 3, topicId: "B3-T10", q: "¿Quién expide los títulos universitarios oficiales en nombre del Rey según el RD 1002/2010?", opts: ["El Ministro de Universidades", "El Presidente del Principado", "El Rector o Rectora de la Universidad", "El Secretario General"], ans: 2, exp: "Se expiden en nombre del Rey por el Rector o Rectora de la Universidad." },
+  { id: "Q19", block: 4, topicId: "B4-T1", q: "¿Qué combinación de teclas elimina un archivo en Windows de forma permanente sin enviarlo a la Papelera de reciclaje?", opts: ["Ctrl + Supr", "Alt + Supr", "Mayús + Supr", "Ctrl + Alt + Supr"], ans: 2, exp: "Mayús (Shift) + Supr borra permanentemente el elemento seleccionado." },
+  { id: "Q20", block: 4, topicId: "B4-T1", q: "En el Explorador de Windows, ¿qué tecla de función se utiliza para cambiar el nombre de una carpeta o archivo seleccionado?", opts: ["F1", "F2", "F5", "F12"], ans: 1, exp: "F2 activa la edición del nombre del elemento seleccionado." },
+  { id: "Q21", block: 4, topicId: "B4-T1", q: "¿Qué atajo de teclado abre directamente el Administrador de tareas en Windows?", opts: ["Ctrl + Mayús + Esc", "Windows + R", "Alt + Tab", "Windows + E"], ans: 0, exp: "Ctrl + Mayús + Esc abre directamente el Administrador de tareas." },
+  { id: "Q22", block: 4, topicId: "B4-T2", q: "En Outlook 365, si recibes un correo donde varias personas figuran en el campo CCO y pulsas «Responder a todos», ¿recibirán tu respuesta los destinatarios en CCO?", opts: ["Sí, siempre", "Sí, solo si son de la misma organización", "No, nunca", "Solo si tienen activado el reenvío"], ans: 2, exp: "Por privacidad, los destinatarios en CCO no reciben las respuestas de «Responder a todos»." },
+  { id: "Q23", block: 4, topicId: "B4-T2", q: "¿Para qué sirven las reglas de mensaje en Outlook 365?", opts: ["Para cifrar automáticamente las contraseñas", "Para automatizar acciones como mover o reenviar correos según condiciones", "Para ampliar la cuota del buzón", "Para desactivar la libreta de direcciones"], ans: 1, exp: "Las reglas aplican acciones automáticas al recibir o enviar mensajes que cumplan criterios." },
+  { id: "Q24", block: 4, topicId: "B4-T2", q: "En el entorno de Outlook 365, el campo CC significa:", opts: ["Copia Cifrada", "Con Copia (visible para todos los destinatarios)", "Correo Corporativo", "Copia Cancelada"], ans: 1, exp: "CC significa Con Copia; su dirección es visible para el resto de destinatarios." }
+];
+
+const SUPUESTOS = {
+  supuesto1: {
+    title: "Supuesto práctico I — Bloque I (Procedimiento administrativo y contratación)",
+    enunciado: "Una unidad administrativa de la Universidad de Oviedo tramita dos actuaciones: por un lado, dicta una resolución desestimatoria que NO pone fin a la vía administrativa y la pone a disposición del interesado por vía electrónica el lunes 1 de febrero; por otro, necesita adquirir material fungible de oficina por un valor estimado de 12.000 euros (IVA no incluido).",
+    questions: [
+      { id: "S1-1", block: 1, topicId: "B1-T2", q: "Si el interesado no accede al contenido de la notificación electrónica, ¿cuándo se entenderá rechazada?", opts: ["A los 10 días hábiles", "A los 10 días naturales", "A los 15 días hábiles", "Al mes"], ans: 1, exp: "Art. 43.2 Ley 39/2015: rechazo por transcurso de 10 días naturales." },
+      { id: "S1-2", block: 1, topicId: "B1-T2", q: "Al tratarse de un acto que NO pone fin a la vía administrativa, ¿qué recurso ordinario cabe interponer?", opts: ["Potestativo de reposición", "Extraordinario de revisión", "Recurso de alzada", "No cabe recurso"], ans: 2, exp: "Art. 121 Ley 39/2015: contra actos que no ponen fin a la vía administrativa cabe recurso de alzada." },
+      { id: "S1-3", block: 1, topicId: "B1-T5", q: "Respecto a la compra de material fungible por 12.000 € de valor estimado, ¿puede tramitarse como contrato menor?", opts: ["No, supera el límite", "Sí, el límite para suministros es 15.000 €", "Solo si se tramita de emergencia", "No, exige procedimiento abierto"], ans: 1, exp: "Art. 118 LCSP: contrato menor de suministros < 15.000 € de valor estimado." },
+      { id: "S1-4", block: 1, topicId: "B1-T4", q: "Si en vez de un contrato menor se exigiera garantía definitiva en un contrato ordinario, su cuantía general sería:", opts: ["3% del PBL con IVA", "5% del precio final ofertado sin IVA", "10% del valor estimado", "No existe garantía definitiva"], ans: 1, exp: "Art. 107 LCSP: 5% del precio final ofertado, excluido el IVA." }
+    ]
+  },
+  supuesto2: {
+    title: "Supuesto práctico II — Bloque II (Gestión económico-financiera)",
+    enunciado: "Un centro universitario necesita realizar un gasto urgente de reparación sin disponer de crédito adecuado en el presupuesto vigente. Además, gestiona gastos menores repetitivos del capítulo 2 (material de oficina) mediante su habilitación pagadora y consulta el régimen de retribuciones de un funcionario Administrativo (C1).",
+    questions: [
+      { id: "S2-1", block: 2, topicId: "B2-T7", q: "Si NO existe crédito en absoluto en el presupuesto para ese gasto inaplazable, la modificación procedente es:", opts: ["Transferencia de crédito", "Suplemento de crédito", "Crédito extraordinario", "Generación de crédito"], ans: 2, exp: "Sin crédito = crédito extraordinario; crédito insuficiente = suplemento." },
+      { id: "S2-2", block: 2, topicId: "B2-T6", q: "Para atender los gastos menores repetitivos del capítulo 2 de forma permanente y extrapresupuestaria se utiliza:", opts: ["Pago a justificar", "Anticipo de caja fija (ACF)", "Crédito extraordinario", "Remanente de tesorería"], ans: 1, exp: "El ACF es extrapresupuestario y permanente para gastos periódicos del capítulo 2." },
+      { id: "S2-3", block: 2, topicId: "B2-T4", q: "Al adjudicar formalmente la reparación a una empresa creando un vínculo jurídico frente a terceros, ¿qué fase del gasto se realiza?", opts: ["A (Autorización)", "D (Disposición o compromiso)", "O (Obligación)", "P (Ordenación del pago)"], ans: 1, exp: "La fase D compromete el gasto y crea relación jurídica con terceros." },
+      { id: "S2-4", block: 2, topicId: "B2-T8", q: "En la nómina del funcionario Administrativo (C1), ¿qué concepto corresponde a una retribución complementaria?", opts: ["Sueldo", "Trienios", "Paga extraordinaria", "Complemento específico"], ans: 3, exp: "El complemento específico es una retribución complementaria." }
+    ]
+  },
+  supuesto3: {
+    title: "Supuesto práctico III — Bloque III (Gestión universitaria)",
+    enunciado: "Una estudiante que ha finalizado un Grado de 240 ECTS en la Universidad de Oviedo desea matricularse en un Máster Universitario de 60 ECTS, solicitar posteriormente el acceso a un programa de doctorado a tiempo completo y tramitar en el futuro la expedición de su título oficial.",
+    questions: [
+      { id: "S3-1", block: 3, topicId: "B3-T8", q: "Con 240 ECTS de Grado y 60 ECTS de Máster (300 ECTS totales), ¿cumple el requisito general de créditos para acceder al doctorado?", opts: ["No, necesita 360 ECTS", "Sí, cumple el mínimo de 300 ECTS con al menos 60 de Máster", "Solo si hace un segundo Grado", "No, el doctorado exige 120 ECTS de Máster"], ans: 1, exp: "RD 99/2011: mínimo 300 ECTS en el conjunto de Grado y Máster, con al menos 60 ECTS de nivel Máster." },
+      { id: "S3-2", block: 3, topicId: "B3-T8", q: "Una vez admitida en el programa de doctorado a tiempo completo, ¿cuál es su duración máxima general sin contar prórrogas?", opts: ["2 años", "3 años", "4 años", "6 años"], ans: 2, exp: "La duración máxima general del doctorado a tiempo completo es de 4 años." },
+      { id: "S3-3", block: 3, topicId: "B3-T10", q: "¿Quién expedirá su título oficial en nombre del Rey?", opts: ["El Decano de la Facultad", "El Rector o Rectora de la Universidad", "El Consejo Social", "El Gerente"], ans: 1, exp: "RD 1002/2010: el Rector o Rectora en nombre del Rey." },
+      { id: "S3-4", block: 3, topicId: "B3-T10", q: "¿Qué documento acompañará al título oficial para facilitar su reconocimiento en Europa?", opts: ["El DNI electrónico", "El Suplemento Europeo al Título (SET)", "El resguardo de matrícula", "El plan de estudios"], ans: 1, exp: "El SET proporciona información unificada en español y otra lengua oficial de la UE." }
+    ]
+  }
+};
+
+const STORAGE_KEY = "uniovi_c1_2026_state";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  studied: {},
+  failedIds: [],
+  testsDone: 0,
+  totalCorrect: 0,
+  totalWrong: 0
+};
+
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+  if (tabId === "progreso") renderProgress();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+function openTopicInTheory(topicId) {
+  switchTab("teoria");
+  document.querySelectorAll("#teoriaFilterBar .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.block === "all"));
+  renderTeoria("all", "");
+  const el = document.getElementById("theory-" + topicId);
+  if (el) {
+    el.classList.add("open");
+    setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  }
+}
+
+function renderTemario(filterText = "") {
+  const container = document.getElementById("temarioContainer");
+  const q = filterText.trim().toLowerCase();
+  let html = "";
+  BLOCKS.forEach(b => {
+    const bTopics = TOPICS.filter(t => t.block === b.id && (!q || t.title.toLowerCase().includes(q) || t.content.toLowerCase().includes(q)));
+    if (!bTopics.length) return;
+    html += `<h3 style="color:var(--primary); margin:1rem 0 0.5rem;">${b.code}. ${b.title} (${bTopics.length})</h3>`;
+    bTopics.forEach(t => {
+      const checked = state.studied[t.id] ? "checked" : "";
+      html += `
+        <div style="display:flex; align-items:flex-start; gap:0.65rem; padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:6px; margin-bottom:0.45rem; background:#fff;">
+          <input type="checkbox" ${checked} onchange="toggleStudied('${t.id}', this.checked)" style="margin-top:0.25rem; width:16px; height:16px; cursor:pointer;">
+          <div style="flex:1; font-size:0.9rem;">
+            <span class="badge" style="margin-right:0.35rem;">Tema ${t.num}</span>
+            <button class="topic-link" style="text-align:left; text-decoration:none; color:var(--text);" onclick="openTopicInTheory('${t.id}')">${t.title}</button>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openTopicInTheory('${t.id}')">Estudiar</button>
+        </div>`;
+    });
+  });
+  container.innerHTML = html || "<p>No se encontraron temas con ese criterio de búsqueda.</p>";
+}
+
+function toggleStudied(topicId, val) {
+  state.studied[topicId] = val;
+  saveState();
+  renderTeoria(currentTeoriaBlock, document.getElementById("globalSearch").value);
+  renderTemario(document.getElementById("globalSearch").value);
+  renderProgress();
+}
+
+let currentTeoriaBlock = "all";
+function renderTeoria(blockFilter = "all", searchText = "") {
+  currentTeoriaBlock = blockFilter;
+  const container = document.getElementById("teoriaContainer");
+  const q = searchText.trim().toLowerCase();
+  const list = TOPICS.filter(t =>
+    (blockFilter === "all" || String(t.block) === String(blockFilter)) &&
+    (!q || t.title.toLowerCase().includes(q) || t.content.toLowerCase().includes(q) || t.careful.toLowerCase().includes(q) || t.highlights.toLowerCase().includes(q))
+  );
+  if (!list.length) {
+    container.innerHTML = `<div class="card">No hay temas que coincidan con «${searchText}».</div>`;
+    return;
+  }
+  container.innerHTML = list.map(t => {
+    const isStudied = !!state.studied[t.id];
+    const bInfo = BLOCKS.find(b => b.id === t.block);
+    return `
+      <div class="topic-item ${isStudied ? "studied" : ""}" id="theory-${t.id}">
+        <div class="topic-header" onclick="this.parentElement.classList.toggle('open')">
+          <div class="topic-title-wrap">
+            <span class="topic-num">${bInfo.code} · T${t.num}</span>
+            <span class="topic-name">${t.title}</span>
+          </div>
+          <span class="badge ${isStudied ? "badge-success" : ""}">${isStudied ? "✓ Estudiado" : "Abrir teoría"}</span>
+        </div>
+        <div class="topic-body">
+          ${t.content}
+          <div class="callout callout-warn">
+            <strong class="label">⚠️ Qué tener en cuenta (trampas, plazos y exclusiones)</strong>
+            ${t.careful}
+          </div>
+          <div class="callout callout-key">
+            <strong class="label">⭐ Lo más importante a resaltar</strong>
+            ${t.highlights}
+          </div>
+          <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn ${isStudied ? "btn-outline" : "btn-primary"} btn-sm" onclick="toggleStudied('${t.id}', ${!isStudied})">
+              ${isStudied ? "Desmarcar como estudiado" : "✓ Marcar como estudiado"}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+document.querySelectorAll("#teoriaFilterBar .pill-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#teoriaFilterBar .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTeoria(btn.dataset.block, document.getElementById("globalSearch").value);
+  });
+});
+
+let currentUtterance = null;
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Tu navegador no soporta lectura en voz alta (speechSynthesis).");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  currentUtterance = new SpeechSynthesisUtterance(text);
+  currentUtterance.lang = "es-ES";
+  currentUtterance.rate = 1.0;
+  window.speechSynthesis.speak(currentUtterance);
+}
+function pauseSpeech() { if ("speechSynthesis" in window) window.speechSynthesis.pause(); }
+function resumeSpeech() { if ("speechSynthesis" in window) window.speechSynthesis.resume(); }
+function stopSpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+
+function renderMapas() {
+  const container = document.getElementById("mapasContainer");
+  container.innerHTML = MAPS_AND_SCRIPTS.map((m, idx) => `
+    <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border);">
+      <h3 style="color:var(--primary); margin-bottom:0.5rem;">${m.title}</h3>
+      <div class="mindmap-grid">
+        ${m.nodes.map(n => `
+          <div class="mm-node">
+            <h5>${n.h}</h5>
+            <ul>${n.items.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>`).join("")}
+      </div>
+      <div class="audio-box">
+        <div class="audio-controls">
+          <strong>🎧 Guion audio-resumen:</strong>
+          <button class="btn btn-primary btn-sm" onclick="speakText(MAPS_AND_SCRIPTS[${idx}].script)">▶ Reproducir</button>
+          <button class="btn btn-outline btn-sm" onclick="pauseSpeech()">⏸ Pausar</button>
+          <button class="btn btn-outline btn-sm" onclick="resumeSpeech()">⏯ Reanudar</button>
+          <button class="btn btn-danger btn-sm" onclick="stopSpeech()">⏹ Detener</button>
+        </div>
+        <div class="audio-script">${m.script}</div>
+      </div>
+    </div>`).join("");
+}
+
+let activeQuiz = null;
+document.getElementById("quizMode").addEventListener("change", (e) => {
+  const isTeorico = e.target.value === "teorico";
+  document.getElementById("blockSelectWrap").style.display = isTeorico ? "block" : "none";
+  document.getElementById("countSelectWrap").style.display = isTeorico ? "block" : "none";
+});
+
+document.getElementById("startQuizBtn").addEventListener("click", () => {
+  const mode = document.getElementById("quizMode").value;
+  if (mode === "teorico") {
+    const blk = document.getElementById("quizBlock").value;
+    const cnt = parseInt(document.getElementById("quizCount").value, 10);
+    let pool = QUESTIONS.filter(q => blk === "all" || String(q.block) === blk);
+    pool = [...pool].sort(() => Math.random() - 0.5).slice(0, cnt);
+    activeQuiz = { mode: "teorico", title: "Test teórico (1.º ejercicio)", enunciado: "", questions: pool };
+  } else if (mode === "falladas") {
+    const pool = [...QUESTIONS, ...Object.values(SUPUESTOS).flatMap(s => s.questions)]
+      .filter(q => state.failedIds.includes(q.id));
+    if (!pool.length) {
+      document.getElementById("quizArea").innerHTML = `<div class="card">No tienes preguntas falladas pendientes de repaso. ¡Buen trabajo!</div>`;
+      return;
+    }
+    activeQuiz = { mode: "teorico", title: "Repaso de preguntas falladas", enunciado: "", questions: pool };
+  } else {
+    const sup = SUPUESTOS[mode];
+    activeQuiz = { mode: "supuesto", title: sup.title, enunciado: sup.enunciado, questions: sup.questions };
+  }
+  renderActiveQuiz();
+});
+
+function renderActiveQuiz() {
+  const area = document.getElementById("quizArea");
+  if (!activeQuiz) return;
+  let html = `<div class="card"><div class="card-header"><span class="card-title">${activeQuiz.title}</span><span class="badge">${activeQuiz.questions.length} preguntas</span></div>`;
+  if (activeQuiz.enunciado) {
+    html += `<div class="supuesto-box"><strong>Enunciado del supuesto:</strong><br>${activeQuiz.enunciado}</div>`;
+  }
+  activeQuiz.questions.forEach((q, idx) => {
+    html += `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-text">${idx + 1}. ${q.q}</div>
+        ${q.opts.map((opt, oi) => `
+          <label class="q-option" id="qopt-${idx}-${oi}">
+            <input type="radio" name="ans-${idx}" value="${oi}">
+            <span>${String.fromCharCode(65 + oi)}) ${opt}</span>
+          </label>`).join("")}
+        <div id="qexp-${idx}"></div>
+      </div>`;
+  });
+  html += `<button class="btn btn-primary" id="gradeQuizBtn">✔ Corregir evaluación</button> <div id="quizResultBox" style="margin-top:1rem;"></div></div>`;
+  area.innerHTML = html;
+  document.getElementById("gradeQuizBtn").addEventListener("click", gradeActiveQuiz);
+}
+
+function gradeActiveQuiz() {
+  const isSup = activeQuiz.mode === "supuesto";
+  const hitVal = isSup ? 0.3333 : 0.125;
+  const missVal = isSup ? 0.0667 : 0.025;
+  let correct = 0, wrong = 0, blank = 0;
+  const weakTopics = new Set();
+
+  activeQuiz.questions.forEach((q, idx) => {
+    const selected = document.querySelector(`input[name="ans-${idx}"]:checked`);
+    const correctOpt = document.getElementById(`qopt-${idx}-${q.ans}`);
+    correctOpt.classList.add("correct");
+
+    if (!selected) {
+      blank++;
+    } else {
+      const val = parseInt(selected.value, 10);
+      if (val === q.ans) {
+        correct++;
+        state.failedIds = state.failedIds.filter(id => id !== q.id);
+      } else {
+        wrong++;
+        document.getElementById(`qopt-${idx}-${val}`).classList.add("wrong");
+        if (!state.failedIds.includes(q.id)) state.failedIds.push(q.id);
+        weakTopics.add(q.topicId);
+      }
+    }
+    const topic = TOPICS.find(t => t.id === q.topicId);
+    document.getElementById(`qexp-${idx}`).innerHTML = `
+      <div class="q-explanation">
+        <strong>Explicación:</strong> ${q.exp}
+        ${topic ? `<br><button class="topic-link" onclick="openTopicInTheory('${topic.id}')">Ir a teoría: Bloque ${topic.block} · Tema ${topic.num}</button>` : ""}
+      </div>`;
+  });
+
+  const score = (correct * hitVal) - (wrong * missVal);
+  state.testsDone++;
+  state.totalCorrect += correct;
+  state.totalWrong += wrong;
+  saveState();
+
+  const weakHtml = weakTopics.size
+    ? `<p style="margin-top:0.5rem;"><strong>Puntos a reforzar:</strong> ` +
+      [...weakTopics].map(tid => {
+        const t = TOPICS.find(x => x.id === tid);
+        return t ? `<button class="topic-link" onclick="openTopicInTheory('${t.id}')">Bloque ${t.block} · Tema ${t.num}</button>` : tid;
+      }).join(", ") + `</p>`
+    : `<p style="margin-top:0.5rem; color:var(--success);"><strong>¡Sin fallos detectados en este intento!</strong></p>`;
+
+  document.getElementById("quizResultBox").innerHTML = `
+    <div class="callout callout-key">
+      <strong class="label">Resultado de la corrección (${isSup ? "2.º ejercicio · Supuesto" : "1.º ejercicio · Teórico"})</strong>
+      Aciertos: <strong>${correct}</strong> (+${(correct * hitVal).toFixed(4)}) ·
+      Fallos: <strong>${wrong}</strong> (−${(wrong * missVal).toFixed(4)}) ·
+      En blanco: <strong>${blank}</strong> (0) ·
+      <strong style="font-size:1.05rem;">Puntuación neta: ${score.toFixed(4)} pts</strong>
+      ${weakHtml}
+    </div>`;
+  document.getElementById("gradeQuizBtn").disabled = true;
+}
+
+function renderProgress() {
+  const studiedCount = TOPICS.filter(t => state.studied[t.id]).length;
+  const pct = Math.round((studiedCount / TOPICS.length) * 100);
+  document.getElementById("statsSummary").innerHTML = `
+    <div class="stat-card"><div class="stat-val">${studiedCount} / ${TOPICS.length}</div><div class="stat-lbl">Temas estudiados (${pct}%)</div></div>
+    <div class="stat-card"><div class="stat-val">${state.testsDone}</div><div class="stat-lbl">Evaluaciones realizadas</div></div>
+    <div class="stat-card"><div class="stat-val">${state.totalCorrect}</div><div class="stat-lbl">Aciertos acumulados</div></div>
+    <div class="stat-card"><div class="stat-val">${state.failedIds.length}</div><div class="stat-lbl">Preguntas falladas para repaso</div></div>
+  `;
+
+  document.getElementById("blockProgressBars").innerHTML = BLOCKS.map(b => {
+    const bt = TOPICS.filter(t => t.block === b.id);
+    const done = bt.filter(t => state.studied[t.id]).length;
+    const bp = Math.round((done / bt.length) * 100);
+    return `
+      <div style="margin-bottom:0.85rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600;">
+          <span>${b.code}. ${b.title}</span><span>${done}/${bt.length} (${bp}%)</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${bp}%;"></div></div>
+      </div>`;
+  }).join("");
+
+  const allQ = [...QUESTIONS, ...Object.values(SUPUESTOS).flatMap(s => s.questions)];
+  const failed = allQ.filter(q => state.failedIds.includes(q.id));
+  document.getElementById("failedListContainer").innerHTML = failed.length
+    ? failed.map(q => {
+        const t = TOPICS.find(x => x.id === q.topicId);
+        return `<div style="padding:0.65rem; border-bottom:1px solid var(--border); font-size:0.9rem;">
+          <strong>${q.q}</strong><br>
+          <span style="color:var(--text-muted);">${q.exp}</span>
+          ${t ? ` · <button class="topic-link" onclick="openTopicInTheory('${t.id}')">Repasar B${t.block}-T${t.num}</button>` : ""}
+        </div>`;
+      }).join("")
+    : `<p style="font-size:0.9rem; color:var(--text-muted);">No hay preguntas falladas registradas todavía.</p>`;
+}
+
+document.getElementById("retryFailedBtn").addEventListener("click", () => {
+  switchTab("test");
+  document.getElementById("quizMode").value = "falladas";
+  document.getElementById("quizMode").dispatchEvent(new Event("change"));
+  document.getElementById("startQuizBtn").click();
+});
+
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  if (confirm("¿Seguro que quieres borrar todo tu progreso y preguntas falladas?")) {
+    state = { studied: {}, failedIds: [], testsDone: 0, totalCorrect: 0, totalWrong: 0 };
+    saveState();
+    renderTemario();
+    renderTeoria(currentTeoriaBlock, "");
+    renderProgress();
+  }
+});
+
+document.getElementById("globalSearch").addEventListener("input", (e) => {
+  renderTemario(e.target.value);
+  renderTeoria(currentTeoriaBlock, e.target.value);
+});
+
+renderTemario();
+renderTeoria("all", "");
+renderMapas();
+renderProgress();
+</script>
+</body>
+</html>
